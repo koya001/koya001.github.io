@@ -1,5 +1,5 @@
 ---
-title: "这是我的第一篇文章"
+title: "你好，Hugo"
 date: 2026-12-23T10:30:00+08:00
 draft: false
 tags: ["Hugo", "博客"]
@@ -12,6 +12,8 @@ cover:
 ---
 
 这是我的第一篇博客文章。
+
+<!--more-->
 
 这个博客由 [Hugo](https://gohugo.io/) 驱动：文章用 Markdown 写，构建后就是纯静态网页，打开快，也方便部署到 GitHub Pages、Netlify、Vercel 等平台。
 
