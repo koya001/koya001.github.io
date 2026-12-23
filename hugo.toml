@@ -116,6 +116,8 @@ summaryLength = 70
     enable = true
     title = "你好，我是 Be"
     subtitle = "记录想法、生活与正在做的事，慢慢写，认真生活。"
+    # 副标题打字机动态效果（FixIt 原生 TypeIt）
+    typeit = true
     social = true
     contribution = false
 
@@ -126,6 +128,15 @@ summaryLength = 70
 
   [params.social]
     GitHub = "koya001"
+    RSS = true
+
+  # TypeIt 打字机（主题原生）：循环轮播副标题
+  [params.typeit]
+    speed = 90
+    cursor_speed = 1000
+    cursor_char = "|"
+    duration = -1
+    loop = true
 
   [params.related]
     enable = true

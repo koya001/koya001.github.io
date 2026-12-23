@@ -46,7 +46,7 @@ body {
   width: 100%;
   max-width: 1360px;
   margin-inline: auto;
-  padding: 6px 24px 48px;
+  padding: 6px 20px 40px;
   box-sizing: border-box;
   justify-content: flex-start;
 }
@@ -61,7 +61,7 @@ body {
 }
 footer.footer {
   margin-top: auto;
-  padding: 24px;
+  padding: 20px;
   text-align: center;
   color: var(--brain-faint);
   font-size: 0.85rem;
@@ -189,65 +189,10 @@ footer.footer a {
   border: 1px solid transparent;
   cursor: pointer;
 }
-.brain-btn-dark {
-  background: light-dark(#1a1a1e, #eceef2);
-  color: light-dark(#ffffff, #16181d);
-}
-.brain-btn-light {
-  background: var(--brain-blue-light);
-  color: var(--brain-blue);
-}
 .brain-btn-blue {
   background: var(--brain-blue-strong);
   color: #fff;
 }
-.brain-theme-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 2px;
-  background: none;
-  border: 0;
-  color: var(--brain-mut);
-  font-size: 0.85rem;
-  cursor: pointer;
-  font-family: inherit;
-}
-.brain-switch {
-  position: relative;
-  width: 46px;
-  height: 25px;
-  border-radius: 999px;
-  background: var(--brain-track);
-  transition: background 0.2s ease;
-  flex-shrink: 0;
-}
-.brain-switch-dot {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease;
-}
-html[data-theme-mode='dark'] .brain-switch {
-  background: var(--brain-blue-strong);
-}
-html[data-theme-mode='dark'] .brain-switch-dot {
-  transform: translateX(21px);
-}
-@media (prefers-color-scheme: dark) {
-  html[data-theme-mode='auto'] .brain-switch {
-    background: var(--brain-blue-strong);
-  }
-  html[data-theme-mode='auto'] .brain-switch-dot {
-    transform: translateX(21px);
-  }
-}
-
 /* ---------- 顶部工具栏 ---------- */
 .brain-toolbar {
   position: sticky;
@@ -260,7 +205,7 @@ html[data-theme-mode='dark'] .brain-switch-dot {
   width: 100%;
   max-width: 1360px;
   margin-inline: auto;
-  padding: 18px 24px 10px;
+  padding: 14px 20px 8px;
   box-sizing: border-box;
   background: color-mix(in srgb, var(--brain-bg) 88%, transparent);
   backdrop-filter: blur(10px);
@@ -332,16 +277,16 @@ html[data-theme-mode='dark'] .brain-switch-dot {
 .brain-home-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 24px;
+  gap: 18px;
   align-items: start;
 }
-/* 简介区去卡片化：透明背景，标题左缘与下方文章卡左缘对齐 */
+/* 简介区去卡片化：透明背景；左右内边距加大，使左侧文字与右侧头像向中间靠拢 */
 .brain-hero {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 12px 2px 4px;
+  gap: 40px;
+  padding: 12px 64px 4px;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -351,8 +296,8 @@ html[data-theme-mode='dark'] .brain-switch-dot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
-  margin-top: 20px;
+  gap: 10px 14px;
+  margin-top: 16px;
 }
 .brain-hero-author .brain-author {
   padding-inline: 0;
@@ -366,11 +311,39 @@ html[data-theme-mode='dark'] .brain-switch-dot {
   margin: 0;
   color: var(--brain-mut);
 }
+.brain-hero-subtitle {
+  line-height: 1.7;
+  min-height: 3.4em;
+}
+/* 社交图标：复刻 FixIt 原生 .home-profile .links 样式（1.5rem 图标、2.5rem 圆形热区、hover 上浮） */
+.brain-hero .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 1.5rem;
+}
+.brain-hero .links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  color: light-dark(rgba(26, 26, 30, 0.9), rgba(236, 238, 242, 0.9));
+  text-decoration: none;
+  transition: color 0.25s ease, background-color 0.25s ease, translate 0.25s ease;
+}
+.brain-hero .links a:hover,
+.brain-hero .links a:focus-visible {
+  color: var(--brain-ink);
+  background-color: var(--brain-hover);
+  translate: 0 -0.125rem;
+}
 .brain-hero-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 30px;
-  margin-top: 18px;
+  gap: 10px 26px;
+  margin-top: 14px;
   color: var(--brain-faint);
   font-size: 0.9rem;
 }
@@ -385,7 +358,7 @@ html[data-theme-mode='dark'] .brain-switch-dot {
   padding: 10px;
   background: var(--brain-orange-light);
   box-shadow: 0 0 0 12px var(--brain-blue-light);
-  margin-right: 14px;
+  margin-right: 0;
 }
 .brain-hero-avatar img {
   display: block;
@@ -397,7 +370,7 @@ html[data-theme-mode='dark'] .brain-switch-dot {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 26px 2px 16px;
+  margin: 20px 2px 12px;
 }
 .brain-section-head h2 {
   margin: 0;
@@ -425,13 +398,13 @@ html[data-theme-mode='dark'] .brain-switch-dot {
   font-weight: 700;
 }
 .brain-posts {
-  padding: 4px 26px;
+  padding: 2px 22px;
 }
 .brain-post {
   display: grid;
   grid-template-columns: 196px minmax(0, 1fr);
-  gap: 24px;
-  padding: 22px 0;
+  gap: 20px;
+  padding: 18px 0;
 }
 .brain-post[hidden] {
   display: none;
@@ -555,13 +528,13 @@ html[data-theme-mode='dark'] .brain-switch-dot {
 .brain-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   position: sticky;
-  top: 84px;
+  top: 76px;
   min-width: 0;
 }
 .brain-about-card {
-  padding: 22px 24px;
+  padding: 18px 20px;
 }
 .brain-about-card h3,
 .brain-explore-head h3 {
@@ -569,12 +542,12 @@ html[data-theme-mode='dark'] .brain-switch-dot {
   font-size: 1rem;
 }
 .brain-about-card p {
-  margin: 12px 0 16px;
+  margin: 10px 0 14px;
   color: var(--brain-mut);
   line-height: 1.7;
 }
 .brain-explore-section {
-  padding: 20px 22px;
+  padding: 16px 18px;
 }
 .brain-explore-section + .brain-explore-section {
   border-top: 1px solid var(--brain-line);
@@ -583,7 +556,7 @@ html[data-theme-mode='dark'] .brain-switch-dot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 .brain-explore-head a {
   color: var(--brain-blue);
@@ -712,8 +685,8 @@ html[data-theme-mode='dark'] .brain-switch-dot {
   border: 1px solid var(--brain-line);
   border-radius: var(--brain-radius);
   box-shadow: var(--brain-shadow);
-  padding: 34px 40px;
-  margin-top: 14px;
+  padding: 30px 36px;
+  margin-top: 12px;
   box-sizing: border-box;
 }
 .page.single .single-title,
@@ -763,7 +736,7 @@ aside.toc {
     gap: 18px;
   }
   .brain-hero {
-    padding: 10px 2px 2px;
+    padding: 10px 32px 2px;
   }
 }
 @media (max-width: 900px) {
@@ -783,7 +756,7 @@ aside.toc {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 16px;
+    padding: 0 12px;
     background: var(--brain-card);
     border-bottom: 1px solid var(--brain-line);
     box-sizing: border-box;
@@ -814,7 +787,7 @@ aside.toc {
     right: 0;
     z-index: 65;
     margin: 0;
-    padding: 10px 16px 18px;
+    padding: 8px 12px 14px;
     list-style: none;
     background: var(--brain-card);
     border-bottom: 1px solid var(--brain-line);
@@ -871,17 +844,30 @@ aside.toc {
   .brain-mobile-author a + a {
     margin-left: 0;
   }
-  main.fi-container {
-    padding: 12px 14px 40px;
+  /* 选择器须带 .wrapper 前缀压过桌面规则，否则移动端左右 padding 会被压回 20px+ */
+  .wrapper main.fi-container {
+    padding: 10px 12px 32px;
   }
   .brain-home-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
   .brain-sidebar {
     position: static;
+    gap: 14px;
+  }
+  .brain-about-card {
+    padding: 16px;
+  }
+  .brain-explore-section {
+    padding: 14px 16px;
+  }
+  .brain-section-head {
+    margin: 18px 2px 10px;
   }
   .brain-hero {
-    padding: 14px 2px 2px;
+    padding: 12px 4px 2px;
+    gap: 16px;
   }
   .brain-hero h1 {
     font-size: 1.55rem;
@@ -889,25 +875,26 @@ aside.toc {
   .brain-hero-avatar {
     padding: 7px;
     box-shadow: 0 0 0 8px var(--brain-blue-light);
-    margin-right: 8px;
+    margin-right: 4px;
   }
   .brain-hero-avatar img {
     width: 62px;
     height: 62px;
   }
   .brain-posts {
-    padding: 2px 18px;
+    padding: 2px 16px;
   }
   .brain-post {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 12px;
+    padding: 16px 0;
   }
   .brain-post-cover {
     height: 160px;
   }
-  /* 同上：带前缀压过 .page 的 padding-inline:0，移动端左右各 20px */
+  /* 同上：带前缀压过 .page 的 padding-inline:0，移动端左右各 16px（对称） */
   .wrapper main.fi-container > .page.single,
   .wrapper main.fi-container > .page.archive {
-    padding: 24px 20px;
+    padding: 20px 16px;
   }
 }
