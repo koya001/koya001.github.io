@@ -71,48 +71,8 @@ body {
   /* 去掉主题 .page 的 padding-inline:.5rem，使内容卡与工具栏左右缘对齐 */
   padding-inline: 0;
 }
-.wrapper .breadcrumb-container {
-  display: block;
-  background: transparent;
-  width: 100%;
-  max-width: var(--brain-content-w);
-  margin-inline: auto;
-  padding: 14px 20px 0;
-  box-sizing: border-box;
-}
-.breadcrumb-container .breadcrumb {
-  box-shadow: none;
-  overflow: visible;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.88rem;
-  color: var(--brain-faint);
-}
-.breadcrumb-container .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
-  content: "›";
-  padding-inline: 0;
-  margin-right: 6px;
-  color: var(--brain-faint);
-}
-.breadcrumb-item a {
-  color: var(--brain-mut);
-  text-decoration: none;
-}
-.breadcrumb-item a:hover {
-  color: var(--brain-blue);
-}
-.breadcrumb-item.active {
-  color: var(--brain-ink);
-  font-weight: 600;
-  max-width: 40ch;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.breadcrumb-container {
+  display: none !important;
 }
 footer.footer {
   /* 与内容区同宽对齐（wrapper 已留左栏 padding，此处再限宽居中兜底） */
@@ -823,13 +783,14 @@ footer.footer a {
   border: 1px solid var(--brain-line);
   border-radius: var(--brain-radius);
   box-shadow: var(--brain-shadow);
-  padding: 30px 36px;
+  padding: 24px 36px 30px;
   margin-top: 12px;
   box-sizing: border-box;
 }
 .page.single .single-title,
 .page.archive .archive-title {
   color: var(--brain-ink);
+  padding-top: 0.25rem;
 }
 .page.single a,
 .page.archive a {
@@ -1170,7 +1131,7 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   /* 同上：带前缀压过 .page 的 padding-inline:0，移动端左右各 16px（对称） */
   .wrapper main.fi-container > .page.single,
   .wrapper main.fi-container > .page.archive {
-    padding: 20px 16px;
+    padding: 18px 16px 20px;
   }
   /* 移动端不显示右侧目录栏（目录走正文内静态目录+导航弹窗，
      合集在弹窗标签页），文章占满宽度 */
@@ -1582,8 +1543,3 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   }
 }
 
-@media (max-width: 900px) {
-  .wrapper .breadcrumb-container {
-    padding: 12px 12px 0;
-  }
-}
