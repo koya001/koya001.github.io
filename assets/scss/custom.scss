@@ -1126,11 +1126,23 @@ aside.toc {
   color: var(--brain-blue);
 }
 .brain-term-sub {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
   color: var(--brain-faint);
   font-size: 0.83rem;
   white-space: nowrap;
+}
+.brain-term-sub-title {
+  flex: 0 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.brain-term-sub-date {
+  flex: none;
+  white-space: nowrap;
 }
 .brain-term-count {
   flex: none;

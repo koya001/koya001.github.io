@@ -35,7 +35,7 @@
         {{- end }}
         <span class="brain-term-main">
           <span class="brain-term-name">{{ $term.Page.Title }}</span>
-          {{- with $latest }}<span class="brain-term-sub">最新：《{{ .Title }}》 · {{ .PublishDate.Format "2006-01-02" }}</span>{{ end }}
+          {{- with $latest }}<span class="brain-term-sub"><span class="brain-term-sub-title">最新：《{{ .Title }}》</span><span class="brain-term-sub-date">· {{ .PublishDate.Format "2006-01-02" }}</span></span>{{ end }}
         </span>
         <span class="brain-term-count">{{ $term.Count }} 篇</span>
         <i class="fa-solid fa-chevron-right brain-term-arrow" aria-hidden="true"></i>
