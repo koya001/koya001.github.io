@@ -123,3 +123,8 @@ summaryLength = 70
 
   [params.page.comment]
     enable = false
+
+  [params.appearance]
+    global_font_family = '"LXGW WenKai Screen", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
+    header_title_font_family = '"LXGW WenKai Screen", "PingFang SC", "Microsoft YaHei", sans-serif'
+    code_font_family = '"JetBrains Mono", "Fira Code", Consolas, Monaco, monospace'
