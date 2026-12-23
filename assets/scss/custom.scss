@@ -1211,3 +1211,126 @@ aside.toc {
     height: 34px;
   }
 }
+
+/* ---------- 归档页 + 列表页桌面两列 ---------- */
+/* 归档年份组 */
+.brain-archive-group {
+  padding: 6px 0 10px;
+}
+.brain-archive-group + .brain-archive-group {
+  border-top: 1px solid var(--brain-line);
+}
+.brain-archive-year {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--brain-ink);
+}
+.brain-archive-year i {
+  font-size: 1rem;
+  color: var(--brain-blue);
+}
+.brain-archive-year-count {
+  color: var(--brain-faint);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+/* 归档文章行：日期 + 标题 + 分类，整行可点 */
+.brain-archive-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 -10px;
+  padding: 11px 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  min-width: 0;
+}
+.brain-archive-row + .brain-archive-row {
+  border-top: 1px solid var(--brain-line);
+  border-radius: 0;
+}
+.brain-archive-row:hover {
+  background: var(--brain-hover);
+}
+.brain-archive-date {
+  flex: none;
+  color: var(--brain-faint);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.brain-archive-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--brain-ink);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brain-archive-row:hover .brain-archive-title {
+  color: var(--brain-blue);
+}
+.brain-archive-cat {
+  flex: none;
+  color: var(--brain-mut);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.brain-list-grid .brain-posts-empty {
+  grid-column: 1 / -1;
+}
+
+/* 电脑端宽屏：文章/分类/标签/合集/归档列表一行两列。
+   ≤1099px（含移动端）保持单列现状。 */
+@media (min-width: 1100px) {
+  .brain-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 44px;
+  }
+  /* 行间发丝线：每行顶部一条，首行两项不加（标题栏/年份下已有分隔） */
+  .brain-list-grid > .brain-row,
+  .brain-list-grid > .brain-term-row,
+  .brain-list-grid > .brain-archive-row {
+    border-top: 1px solid var(--brain-line);
+  }
+  .brain-list-grid > .brain-row:nth-child(-n+2),
+  .brain-list-grid > .brain-term-row:nth-child(-n+2),
+  .brain-list-grid > .brain-archive-row:nth-child(-n+2) {
+    border-top: 0;
+  }
+  /* 奇数项末行跨满整行，不留半行空白 */
+  .brain-list-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  /* 两列时文章行适配：缩略图略小、标题略小、日期跟在标题下不挤压 */
+  .brain-list-grid .brain-row {
+    gap: 14px;
+    min-width: 0;
+  }
+  .brain-list-grid .brain-row-thumb {
+    width: 92px;
+    height: 64px;
+  }
+  .brain-list-grid .brain-row-top {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brain-list-grid .brain-row-title {
+    font-size: 1.05rem;
+  }
+  .brain-list-grid .brain-row-date {
+    font-size: 0.8rem;
+  }
+  /* 总览/归档行去掉负 margin，避免两列间重叠；hover 底保留圆角 */
+  .brain-list-grid .brain-term-row,
+  .brain-list-grid .brain-archive-row {
+    margin: 0;
+    min-width: 0;
+  }
+}

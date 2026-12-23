@@ -1,0 +1,42 @@
+{{- /* 归档页（/archives/）：与文章/分类/标签/合集一致的白卡列表形式，
+     覆盖 FixIt home.archives.html（outputs.home 的 archives 输出格式）。
+     按年份分组，组内日期+标题行，桌面宽屏两列（.brain-list-grid）。 */ -}}
+{{- define "title" -}}
+  {{- .Params.Title | default "归档" -}}
+  {{- if .Site.Params.with_site_title }} {{ .Site.Params.title_delimiter }} {{ .Site.Title }}{{- end -}}
+{{- end -}}
+
+{{- define "content" -}}
+  {{- $pages := .Site.Store.Get "mainSectionPages" -}}
+  {{- if not $pages }}{{ $pages = where .Site.RegularPages "Section" "posts" }}{{ end -}}
+  <div class="page brain-list-page">
+    <div class="brain-card brain-posts brain-list-card">
+      {{- partial "brain/list-head.html" (dict
+        "Icon" "fa-regular fa-clock"
+        "Title" (.Params.Title | default "归档")
+        "Count" (len $pages)
+        "Unit" "篇"
+      ) -}}
+      {{- range $pages.GroupByDate "2006" }}
+      <section class="brain-archive-group">
+        <h2 class="brain-archive-year">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ .Key }} 年
+          <span class="brain-archive-year-count">{{ len .Pages }} 篇</span>
+        </h2>
+        <div class="brain-list-grid">
+          {{- range .Pages }}
+          {{- $cats := .GetTerms "categories" -}}
+          <a class="brain-archive-row" href="{{ .RelPermalink }}">
+            <time class="brain-archive-date" datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "01-02" }}</time>
+            <span class="brain-archive-title">{{ .Title }}</span>
+            {{- with index $cats 0 }}<span class="brain-archive-cat">{{ .LinkTitle }}</span>{{ end }}
+          </a>
+          {{- end }}
+        </div>
+      </section>
+      {{- else }}
+      <p class="brain-posts-empty">暂时没有文章。</p>
+      {{- end }}
+    </div>
+  </div>
+{{- end -}}

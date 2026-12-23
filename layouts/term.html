@@ -16,11 +16,14 @@
         "Count" (len .Pages)
         "Unit" "篇"
       ) -}}
+      <div class="brain-list-grid">
       {{- range $pages.Pages }}
         {{- partial "brain/post-row.html" . -}}
       {{- else }}
       <p class="brain-posts-empty">这个{{ index $kinds .Data.Plural | default "" }}下暂时没有文章。</p>
       {{- end }}
+      </div>
+      </div>
     </div>
     {{- partial "base/paginator.html" . -}}
   </div>

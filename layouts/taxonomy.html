@@ -21,6 +21,7 @@
         "Count" (len $terms)
         "Unit" (index $units $plural | default "项")
       ) -}}
+      <div class="brain-list-grid">
       {{- range $i, $term := $terms }}
       {{- $color := index $colors (mod $i 3) }}
       {{- $latest := index $term.Pages 0 }}
@@ -42,6 +43,7 @@
       {{- else }}
       <p class="brain-posts-empty">暂时没有内容。</p>
       {{- end }}
+      </div>
     </div>
   </div>
 {{- end -}}
