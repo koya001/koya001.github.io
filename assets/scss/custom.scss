@@ -988,7 +988,15 @@ aside.toc {
   .brain-home-grid-no-hero .brain-home-posts { grid-row: 1; }
   .brain-home-grid-no-hero .brain-explore { grid-row: 2; }
   .brain-explore { position: static; }
-  .brain-heatmap { padding-inline: 4px; }
+  /* 移动端热力图加卡片背景，与最新文章卡/分类卡同风格（桌面端保持透明） */
+  .brain-heatmap {
+    padding: 14px 16px;
+    background: var(--brain-card);
+    border: 1px solid var(--brain-line);
+    border-radius: var(--brain-radius);
+    box-shadow: var(--brain-shadow);
+    box-sizing: border-box;
+  }
   .brain-explore-section {
     padding: 14px 16px;
   }
