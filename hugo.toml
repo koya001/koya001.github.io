@@ -1,10 +1,15 @@
 baseURL = "https://koya001.github.io/"
+title = "Be 的博客"
 locale = "zh-CN"
 defaultContentLanguage = "zh-cn"
-title = "Be 的博客"
-theme = "PaperMod"
+hasCJKLanguage = true
 enableRobotsTXT = true
 enableEmoji = true
+timeZone = "Asia/Shanghai"
+
+[module]
+  [[module.imports]]
+    path = "github.com/hugo-fixit/FixIt"
 
 [pagination]
   pagerSize = 10
@@ -14,77 +19,96 @@ enableEmoji = true
   category = "categories"
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["html", "rss", "search"]
 
 [markup]
+  [markup.highlight]
+    codeFences = true
+    noClasses = false
   [markup.goldmark.renderer]
     unsafe = true
-  [markup.highlight]
-    noClasses = false
+
+[menus]
+  [[menus.main]]
+    identifier = "home"
+    name = "首页"
+    url = "/"
+    weight = 1
+    [menus.main.params]
+      icon = "fa-solid fa-house"
+  [[menus.main]]
+    identifier = "posts"
+    name = "文章"
+    url = "/posts/"
+    weight = 2
+    [menus.main.params]
+      icon = "fa-solid fa-file-lines"
+  [[menus.main]]
+    identifier = "archives"
+    name = "归档"
+    url = "/archives/"
+    weight = 3
+    [menus.main.params]
+      icon = "fa-solid fa-archive"
+  [[menus.main]]
+    identifier = "categories"
+    name = "分类"
+    url = "/categories/"
+    weight = 4
+    [menus.main.params]
+      icon = "fa-solid fa-folder-tree"
+  [[menus.main]]
+    identifier = "tags"
+    name = "标签"
+    url = "/tags/"
+    weight = 5
+    [menus.main.params]
+      icon = "fa-solid fa-tags"
+  [[menus.main]]
+    identifier = "about"
+    name = "关于"
+    url = "/about/"
+    weight = 6
+    [menus.main.params]
+      icon = "fa-solid fa-circle-user"
 
 [params]
-  env = "production"
-  author = "Be"
+  version = "1.0.X"
   description = "记录想法、生活与正在做的事。"
-  defaultTheme = "auto"
-  disableThemeToggle = false
-  ShowReadingTime = true
-  ShowShareButtons = false
-  ShowPostNavLinks = true
-  ShowBreadCrumbs = true
-  ShowCodeCopyButtons = true
-  ShowToc = true
-  TocOpen = false
-  comments = false
+  keywords = ["博客", "Hugo", "FixIt"]
 
-  [params.homeInfoParams]
-    Title = "你好，我是 Be 👋"
-    Content = "欢迎来到我的博客。这里记录想法、生活与正在做的事，慢慢写，认真生活。"
+  [params.author]
+    name = "Be"
+    link = "https://github.com/koya001"
+    avatar = "https://avatars.githubusercontent.com/u/94603840?v=4"
 
-  [params.label]
-    text = "Be 的博客"
-    iconSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset="1" stop-color="#9b5cff"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#g)"/><text x="24" y="33" font-family="sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">B</text></svg>'
+  [params.search]
+    enable = true
+    type = "fuse"
 
-  [[params.socialIcons]]
-    name = "github"
-    url = "https://github.com/koya001"
-  [[params.socialIcons]]
-    name = "rss"
-    url = "index.xml"
+  [params.header]
+    desktop_mode = "sticky"
+    mobile_mode = "auto"
+    [params.header.title]
+      name = "Be 的博客"
+    [params.header.subtitle]
+      name = "慢慢写，认真生活"
 
-[[menu.main]]
-  identifier = "home"
-  pre = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
-  name = "首页"
-  url = "/"
-  weight = 1
-[[menu.main]]
-  identifier = "posts"
-  pre = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
-  name = "文章"
-  url = "/posts/"
-  weight = 10
-[[menu.main]]
-  identifier = "tags"
-  pre = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>'
-  name = "标签"
-  url = "/tags/"
-  weight = 20
-[[menu.main]]
-  identifier = "archives"
-  pre = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>'
-  name = "归档"
-  url = "/archives/"
-  weight = 30
-[[menu.main]]
-  identifier = "search"
-  pre = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
-  name = "搜索"
-  url = "/search/"
-  weight = 40
-[[menu.main]]
-  identifier = "about"
-  pre = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
-  name = "关于"
-  url = "/about/"
-  weight = 50
+  [params.home.profile]
+    enable = true
+    title = "你好，我是 Be 👋"
+    subtitle = "记录想法、生活与正在做的事，慢慢写，认真生活。"
+    social = true
+
+  [params.home.posts]
+    enable = true
+    paginate = 10
+
+  [params.social]
+    GitHub = "koya001"
+
+  [params.page.share]
+    enable = false
+
+  [params.page.comment]
+    enable = false
