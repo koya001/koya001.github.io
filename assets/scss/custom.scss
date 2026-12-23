@@ -396,14 +396,14 @@ footer.footer a {
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-size: 1.3rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--brain-ink);
   white-space: nowrap;
 }
 .brain-section-head h2 i,
 .brain-section-head h1 i {
-  font-size: 1.15rem;
+  font-size: 1rem;
   color: var(--brain-ink);
 }
 /* 「更多 >」仅移动端显示（桌面右侧是分类 tab，避免拥挤） */
@@ -1424,7 +1424,7 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   align-items: center;
   gap: 8px;
   margin: 10px 0 4px;
-  font-size: 1.12rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--brain-ink);
 }
