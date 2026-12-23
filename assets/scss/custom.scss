@@ -814,6 +814,65 @@ aside.aside-collection,
 aside.toc {
   color: var(--brain-mut);
 }
+/* 文章页：合集+相关内容已移到右侧目录下方（aside-toc 覆盖），
+   左侧无栏，文章白卡左缘与工具栏搜索框对齐。
+   注意主题规则 .wrapper main aside:first-of-type:not(:has(~aside))
+   会隐藏唯一的 aside，须用 ID 选择器压过它恢复显示。 */
+.wrapper main.fi-container:has(> .page.single) {
+  gap: 20px;
+}
+.wrapper main.fi-container > aside.toc#toc-auto {
+  display: block;
+  flex: 0 0 240px;
+  width: 240px;
+  max-width: 240px;
+  padding: 12px 0 0;
+  margin-bottom: 0;
+  top: 76px;
+  max-height: calc(100dvh - 92px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  box-sizing: border-box;
+}
+/* 无目录/合集/相关内容时不留空栏，文章占满 */
+.wrapper main.fi-container > aside.toc#toc-auto:not(:has(.toc-title, .collection-details, .related-details, .follow-card)) {
+  display: none;
+}
+/* 右栏整体滚动，目录内容不再单独限高滚动 */
+.wrapper main.fi-container > aside.toc#toc-auto .toc-content {
+  max-height: none;
+  overflow: visible;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.brain-toc-extra {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.brain-toc-extra:empty {
+  display: none;
+}
+/* 合集/相关卡片与全站白卡同风格 */
+.brain-toc-extra .collection-details,
+.brain-toc-extra .related-details {
+  background: var(--brain-card);
+  border: 1px solid var(--brain-line);
+  border-radius: 12px;
+  box-shadow: var(--brain-shadow);
+}
+.brain-toc-extra .collection-details:not(:last-of-type),
+.brain-toc-extra .related-details:not(:last-of-type) {
+  margin-bottom: 0;
+}
+/* 相关内容卡内不要主题的顶部分隔线（卡片化后多余） */
+.brain-toc-extra .related-details::before {
+  display: none;
+}
+.brain-toc-extra .related-summary {
+  padding: 0.45em 0.6em;
+}
 .pagination .page-link {
   color: var(--brain-blue);
 }
@@ -1040,6 +1099,14 @@ aside.toc {
   .wrapper main.fi-container > .page.single,
   .wrapper main.fi-container > .page.archive {
     padding: 20px 16px;
+  }
+  /* 移动端不显示右侧目录栏（目录走正文内静态目录+导航弹窗，
+     合集在弹窗标签页），文章占满宽度 */
+  .wrapper main.fi-container:has(> .page.single) {
+    gap: 0;
+  }
+  .wrapper main.fi-container > aside.toc#toc-auto {
+    display: none !important;
   }
 }
 

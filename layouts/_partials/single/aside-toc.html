@@ -1,0 +1,40 @@
+{{- /* Sidebar Table of Contents（本地覆盖 FixIt 同名 partial）：
+       目录下方追加合集列表与相关内容（原左侧 aside-collection 的内容），
+       左侧不再有栏，文章白卡左移对齐。原生钩子保持不变：
+       #toc-auto / .toc-title 直系子元素（toc.ts 绑定）、
+       .collection-sort-toggle（collection-sort.ts）、details 折叠。 */ -}}
+{{- $toc := dict "Page" . "Key" "toc" | partial "function/param.html" -}}
+{{- $showToc := .Store.Get "showToc" -}}
+
+<aside class="toc animate__animated animate__fadeIn animate__faster" id="toc-auto" aria-label="{{ T "single.contents" }}">
+  {{- /* Custom block before post toc */ -}}
+  {{- block "custom-post__toc:before" . }}{{ end -}}
+
+  {{- /* Follow me widget */ -}}
+  {{- partial "single/follow.html" . -}}
+
+  {{- /* Auto TOC */ -}}
+  {{- if $showToc -}}
+    <h2 class="toc-title{{ with .Params.password }} encrypted-hidden{{ end }}">
+      <span>
+        {{- T "single.contents" -}}
+        {{- dict "Class" "toc-icon fa-solid fa-angle-down ms-1" | partial "plugin/icon.html" -}}
+      </span>
+      <button type="button" class="toc-print-btn" onclick="event.stopPropagation(); window.print()" aria-label="{{ T "single.print" }}">
+        {{- dict "Class" "fa-solid fa-print" | partial "plugin/icon.html" -}}
+      </button>
+    </h2>
+    <div class="toc-content{{ if eq $toc.auto false }} always-active{{ end }}{{ with .Params.password }} encrypted-hidden{{ end }}" id="toc-content-auto"></div>
+  {{- end -}}
+
+  {{- /* 合集 + 相关内容（原左侧栏，移到目录下方） */ -}}
+  <div class="brain-toc-extra">
+    {{- partial "single/collection-list.html" . -}}
+    {{- partial "single/related-aside.html" . -}}
+    {{- block "custom-aside" . }}{{ end -}}
+  </div>
+
+  {{- /* Custom block after post toc */ -}}
+  {{- block "custom-post__toc:after" . }}{{ end -}}
+</aside>
+{{- /* EOF */ -}}
