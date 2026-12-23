@@ -978,10 +978,9 @@ aside.toc {
 
 /* ---------- 列表页（文章/分类/标签/合集及 term 页） ---------- */
 /* 卡片复用 .brain-posts 的内边距与标题栏负 margin 对齐规则；
-   单列居中限宽，避免宽屏下行过长 */
+   与内容区同宽齐边（窄屏外壳内不再单独限宽居中） */
 .brain-list-card {
-  max-width: 1040px;
-  margin: 12px auto 0;
+  margin: 12px 0 0;
 }
 .brain-list-count {
   color: var(--brain-faint);
@@ -1174,14 +1173,13 @@ aside.toc {
   color: var(--brain-faint);
   font-size: 0.8rem;
 }
-/* 分页居中，与列表卡同宽对齐 */
+/* 分页居中，与列表卡同宽齐边 */
 .brain-list-page .pagination {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  max-width: 1040px;
-  margin: 16px auto 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
