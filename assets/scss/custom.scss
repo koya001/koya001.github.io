@@ -13,9 +13,9 @@
   --brain-mut: light-dark(#6b7280, #a7adb8);
   --brain-faint: light-dark(#9ca3af, #7c828e);
   --brain-line: light-dark(#e8e6e1, #2c303a);
-  --brain-blue: light-dark(#2563eb, #60a5fa);
-  --brain-blue-strong: light-dark(#1d4ed8, #3b82f6);
-  --brain-blue-light: light-dark(#eaf1fe, rgba(96, 165, 250, 0.16));
+  --brain-blue: light-dark(#1e56a0, #6f9fd8);
+  --brain-blue-strong: light-dark(#17457f, #4f83c2);
+  --brain-blue-light: light-dark(#e6eef7, rgba(111, 159, 216, 0.16));
   --brain-orange: light-dark(#ea580c, #fb923c);
   --brain-orange-light: light-dark(#fff1e6, rgba(251, 146, 60, 0.16));
   --brain-hover: light-dark(#f0efec, #262a34);
@@ -241,7 +241,7 @@ footer.footer a {
 .brain-random-btn {
   padding: 9px 18px;
   border-radius: 999px;
-  border: 1px solid light-dark(#c3d4fb, #33507e);
+  border: 1px solid light-dark(#b9cfe8, #2c4a6e);
   background: var(--brain-card);
   color: var(--brain-blue);
   font-weight: 700;
@@ -433,7 +433,7 @@ footer.footer a {
   object-fit: cover;
 }
 .brain-cover-blue {
-  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  background: linear-gradient(135deg, #1e56a0, #3d7ac2);
 }
 .brain-cover-dark {
   background: linear-gradient(135deg, #262a34, #52586a);
@@ -742,6 +742,10 @@ aside.toc {
   }
 }
 @media (max-width: 900px) {
+  /* 移动端不显示分类筛选 tab 栏（桌面保留） */
+  .brain-filters {
+    display: none;
+  }
   .wrapper {
     padding-left: 0;
     padding-top: 56px;
