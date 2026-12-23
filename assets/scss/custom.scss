@@ -1,7 +1,7 @@
 @import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css");
 
 /* ============================================================
-   Brain 博客 v4 改版：瓜奇风骨架 + 深邃蓝主题
+   Brain 博客 v4 改版：瓜奇风骨架 + 蓝色主题
    左侧竖向导航 / 米白底白卡 / 靛蓝紫→蓝色 / 橙色小徽标
    字体保持不变（霞鹜文楷，见上方 @import 与 hugo.toml appearance）
    ============================================================ */
@@ -13,9 +13,9 @@
   --brain-mut: light-dark(#6b7280, #a7adb8);
   --brain-faint: light-dark(#9ca3af, #7c828e);
   --brain-line: light-dark(#e8e6e1, #2c303a);
-  --brain-blue: light-dark(#2c5282, #7ea6d8);
-  --brain-blue-strong: light-dark(#1e3a5f, #4a7396);
-  --brain-blue-light: light-dark(#e8eef4, rgba(126, 166, 216, 0.16));
+  --brain-blue: light-dark(#2563eb, #60a5fa);
+  --brain-blue-strong: light-dark(#1d4ed8, #3b82f6);
+  --brain-blue-light: light-dark(#eaf1fe, rgba(96, 165, 250, 0.16));
   --brain-orange: light-dark(#ea580c, #fb923c);
   --brain-orange-light: light-dark(#fff1e6, rgba(251, 146, 60, 0.16));
   --brain-hover: light-dark(#f0efec, #262a34);
@@ -241,7 +241,7 @@ footer.footer a {
 .brain-random-btn {
   padding: 9px 18px;
   border-radius: 999px;
-  border: 1px solid light-dark(#b9c9d9, #2e4356);
+  border: 1px solid light-dark(#c3d4fb, #33507e);
   background: var(--brain-card);
   color: var(--brain-blue);
   font-weight: 700;
@@ -279,7 +279,7 @@ footer.footer a {
 .brain-home-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 9px;
+  gap: 12px;
   align-items: start;
 }
 /* 简介区去卡片化：透明背景；左右内边距加大，使左侧文字与右侧头像向中间靠拢 */
@@ -288,7 +288,7 @@ footer.footer a {
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  padding: 8px 38px 0;
+  padding: 8px 64px 0;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -372,7 +372,7 @@ footer.footer a {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 10px 2px 6px;
+  margin: 12px 2px 8px;
 }
 .brain-section-head h2 {
   margin: 0;
@@ -433,7 +433,7 @@ footer.footer a {
   object-fit: cover;
 }
 .brain-cover-blue {
-  background: linear-gradient(135deg, #2c5282, #4a7396);
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
 }
 .brain-cover-dark {
   background: linear-gradient(135deg, #262a34, #52586a);
@@ -530,7 +530,7 @@ footer.footer a {
 .brain-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   position: sticky;
   top: 76px;
   min-width: 0;
@@ -864,15 +864,15 @@ aside.toc {
   }
   /* 选择器须带 .wrapper 前缀压过桌面规则，否则移动端左右 padding 会被压回 20px+ */
   .wrapper main.fi-container {
-    padding: 8px 3px 28px;
+    padding: 10px 12px 32px;
   }
   .brain-home-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 7px;
+    gap: 10px;
   }
   .brain-sidebar {
     position: static;
-    gap: 7px;
+    gap: 10px;
   }
   .brain-about-card {
     padding: 16px;
@@ -881,11 +881,7 @@ aside.toc {
     padding: 14px 16px;
   }
   .brain-section-head {
-    margin: 10px 4px 6px;
-  }
-  /* 移动端隐藏分类筛选 tab 栏（桌面保留），标题行不留空洞 */
-  .brain-filters {
-    display: none;
+    margin: 12px 2px 8px;
   }
   .brain-hero {
     padding: 8px 4px 0;
