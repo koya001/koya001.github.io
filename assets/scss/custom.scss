@@ -1011,6 +1011,11 @@ aside.toc {
   background: transparent;
   object-fit: cover;
 }
+/* bird.jpg 为白底图、主体蓝鸟在下半部：cover 居中裁切会露出上方大面积白，
+   改为贴底对齐，主体占满缩略图高度且不裁切 */
+.brain-row-thumb img.brain-row-thumb-bird {
+  object-position: 50% 100%;
+}
 .brain-row-thumb-char {
   color: #fff;
   font-weight: 700;

@@ -11,7 +11,7 @@
 <article class="brain-row" itemscope itemtype="http://schema.org/Article">
   <a class="brain-row-thumb{{ if not $cover }} brain-cover-{{ $variant }}{{ end }}" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
     {{- if $cover }}
-    <img src="{{ $cover | relURL }}" alt="" loading="lazy" decoding="async">
+    <img{{ if strings.Contains $cover "bird.jpg" }} class="brain-row-thumb-bird"{{ end }} src="{{ $cover | relURL }}" alt="" loading="lazy" decoding="async">
     {{- else }}
     <span class="brain-row-thumb-char">{{ substr .Title 0 2 }}</span>
     {{- end }}
