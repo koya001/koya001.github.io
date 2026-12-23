@@ -1,8 +1,10 @@
-{{- /* 右栏：关于本站卡 + 分类/标签/归档合并探索卡（标题无竖杠） */ -}}
+{{- /* 右栏：关于本站卡 + 分类/标签/归档合并探索卡（标题无竖杠）
+     注意：不能用 <aside>——主题有 .wrapper main aside:first-of-type:not(:has(~aside)){display:none}
+     及 ≤960px display:none!important，会把右栏整块隐藏，故用 div */ -}}
 {{- $posts := where .Site.RegularPages "Section" "posts" -}}
 {{- $total := len $posts -}}
 {{- $colors := slice "orange" "blue" "gray" -}}
-<aside class="brain-sidebar">
+<div class="brain-sidebar" role="complementary" aria-label="侧边栏">
   <section class="brain-card brain-about-card">
     <h3>关于本站</h3>
     <p>一个慢慢写的个人博客，<br>记技术，也记生活。</p>
@@ -64,4 +66,4 @@
       </div>
     </div>
   </section>
-</aside>
+</div>

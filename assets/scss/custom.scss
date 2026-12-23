@@ -24,6 +24,11 @@
   --brain-shadow: 0 6px 24px light-dark(rgba(60, 55, 45, 0.06), rgba(0, 0, 0, 0.35));
 }
 
+html,
+body {
+  /* clip 不破坏 sticky 定位，同时杜绝横向溢出滚动条 */
+  overflow-x: clip;
+}
 body {
   background: var(--brain-bg);
   color: var(--brain-ink);
@@ -31,9 +36,13 @@ body {
 
 /* ---------- 整体骨架 ---------- */
 .wrapper {
+  /* 主题 .wrapper{width:100%} 且无全局 border-box，
+     不加 box-sizing 时 padding-left 会把页面撑出 218px 横向溢出 */
+  box-sizing: border-box;
   padding-left: 218px;
 }
-main.fi-container {
+/* 选择器权重须压过主题 .wrapper main.fi-container（padding-inline/justify） */
+.wrapper main.fi-container {
   width: 100%;
   max-width: 1360px;
   margin-inline: auto;
@@ -41,9 +50,11 @@ main.fi-container {
   box-sizing: border-box;
   justify-content: flex-start;
 }
-main.fi-container > .page {
+.wrapper main.fi-container > .page {
   flex: 1 1 auto;
   min-width: 0;
+  /* 去掉主题 .page 的 padding-inline:.5rem，使内容卡与工具栏左右缘对齐 */
+  padding-inline: 0;
 }
 .breadcrumb-container {
   display: none !important;
@@ -60,16 +71,21 @@ footer.footer a {
 }
 
 /* ---------- 左侧竖向导航栏 ---------- */
-.brain-rail {
+/* 必须用 ID+类压过主题 #header-desktop{position:sticky;height:var(--fi-header-height);
+   line-height:var(--fi-header-height)}，否则左栏被压成一条 55px 横条、菜单全被裁切 */
+#header-desktop.brain-rail {
   position: fixed;
   inset: 0 auto 0 0;
   width: 218px;
+  height: 100dvh;
+  line-height: normal;
   z-index: 60;
   display: flex;
   flex-direction: column;
   padding: 30px 16px 22px;
   background: var(--brain-card);
   border-right: 1px solid var(--brain-line);
+  box-shadow: none;
   box-sizing: border-box;
   overflow-y: auto;
 }
@@ -724,12 +740,24 @@ aside.toc {
 }
 
 /* ---------- 移动端 ---------- */
-.brain-mobile-bar {
+/* ID+类：压过主题 #header-mobile 的 height/line-height 与 ≥680px display:none，
+   否则 680–900px 区间移动顶栏会被主题隐藏、桌面左栏又关不掉 */
+#header-mobile.brain-mobile-bar {
   display: none;
+  height: 56px;
+  line-height: normal;
+  box-shadow: none;
 }
 @media (max-width: 1100px) {
   .brain-home-grid {
     grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .brain-post {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .brain-hero {
+    padding: 24px;
   }
 }
 @media (max-width: 900px) {
@@ -737,11 +765,11 @@ aside.toc {
     padding-left: 0;
     padding-top: 56px;
   }
-  .brain-rail,
+  #header-desktop.brain-rail,
   .brain-toolbar {
     display: none;
   }
-  .brain-mobile-bar {
+  #header-mobile.brain-mobile-bar {
     position: fixed;
     inset: 0 0 auto 0;
     height: 56px;

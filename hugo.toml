@@ -98,6 +98,10 @@ summaryLength = 70
     enable = true
     type = "fuse"
 
+  # 关闭 Cookie 横幅（主题默认开启的亮蓝条与版式脱节）
+  [params.cookieconsent]
+    enable = false
+
   [params.header]
     desktop_mode = "sticky"
     mobile_mode = "auto"
