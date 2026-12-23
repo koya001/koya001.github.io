@@ -10,6 +10,7 @@
 {{- $isLatest := eq .RelPermalink (index $allPosts 0).RelPermalink -}}
 {{- $collections := .GetTerms "collections" -}}
 <article class="brain-post" data-category="{{ $catName }}" itemscope itemtype="http://schema.org/Article">
+  {{- if $cover }}
   <a class="brain-post-cover{{ if not $cover }} brain-cover-{{ $variant }}{{ end }}" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
     {{- if $cover }}
     <img src="{{ $cover | relURL }}" alt="" loading="lazy" decoding="async">
@@ -17,6 +18,7 @@
     <span class="brain-cover-title">{{ .Title }}</span>
     {{- end }}
   </a>
+  {{- end }}
   <div class="brain-post-body">
     <div class="brain-post-meta">
       <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time>
