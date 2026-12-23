@@ -103,6 +103,7 @@ timeZone = "Asia/Shanghai"
   [params.home.posts]
     enable = true
     paginate = 10
+    columns = 2
 
   [params.social]
     GitHub = "koya001"
