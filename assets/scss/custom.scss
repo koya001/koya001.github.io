@@ -454,7 +454,11 @@ footer.footer a {
   display: none;
 }
 .brain-post + .brain-post {
-  border-top: 1px dashed var(--brain-line);
+  border-top: 0;
+  background-image: repeating-linear-gradient(135deg, var(--brain-line) 0 4px, transparent 4px 8px);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+  background-position: top;
 }
 .brain-posts-empty {
   padding: 28px 0;
@@ -1161,7 +1165,11 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   align-items: flex-start;
 }
 .brain-row + .brain-row {
-  border-top: 1px dashed var(--brain-line);
+  border-top: 0;
+  background-image: repeating-linear-gradient(135deg, var(--brain-line) 0 4px, transparent 4px 8px);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+  background-position: top;
 }
 .brain-row-thumb {
   position: relative;
@@ -1441,7 +1449,11 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   min-width: 0;
 }
 .brain-archive-row + .brain-archive-row {
-  border-top: 1px dashed var(--brain-line);
+  border-top: 0;
+  background-image: repeating-linear-gradient(135deg, var(--brain-line) 0 4px, transparent 4px 8px);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+  background-position: top;
   border-radius: 0;
 }
 .brain-archive-row:hover {
@@ -1488,7 +1500,11 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   .brain-list-grid > .brain-row,
   .brain-list-grid > .brain-term-row,
   .brain-list-grid > .brain-archive-row {
-    border-top: 1px dashed var(--brain-line);
+    border-top: 0;
+    background-image: repeating-linear-gradient(135deg, var(--brain-line) 0 4px, transparent 4px 8px);
+    background-size: 100% 3px;
+    background-repeat: no-repeat;
+    background-position: top;
   }
   .brain-list-grid > .brain-row:nth-child(-n+2),
   .brain-list-grid > .brain-term-row:nth-child(-n+2),
