@@ -14,7 +14,6 @@
     <nav class="widget" aria-label="站点导航">
         <h3 class="widget-title">导航</h3>
         <ul class="widget-list nav-list">
-            <li><a href="{{ "/" | absLangURL }}">首页</a></li>
             {{- range site.Menus.main }}
             <li><a href="{{ .URL | absLangURL }}">{{ .Name }}</a></li>
             {{- end }}

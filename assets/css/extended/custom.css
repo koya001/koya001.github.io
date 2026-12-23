@@ -421,3 +421,43 @@ body.list, body {
 .menu a svg {
     flex: none;
 }
+
+/* ===== 导航栏演示效果：图标 + 胶囊高亮 ===== */
+.header-nav {
+    min-height: 64px;
+}
+.logo a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+.menu {
+    gap: 4px;
+    align-items: center;
+}
+.menu a {
+    font-size: 15px;
+    font-weight: 500;
+}
+.menu a span {
+    padding: 7px 16px;
+    transition: background .15s ease, color .15s ease;
+}
+.menu a:hover span {
+    background: #f3f4f6;
+}
+[data-theme="dark"] .menu a:hover span {
+    background: var(--tertiary);
+}
+.menu a span.active {
+    background: #eef0ff;
+    color: #6558f5;
+    font-weight: 600;
+}
+[data-theme="dark"] .menu a span.active {
+    background: var(--tertiary);
+    color: var(--primary);
+}
