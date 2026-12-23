@@ -367,16 +367,43 @@ footer.footer a {
   border-radius: 50%;
   object-fit: cover;
 }
+/* 文章卡标题栏（卡内顶部，参考图格式）：负 margin 抵消卡片左右 padding，
+   使发丝线通栏、标题与文章内容左缘对齐（22px） */
 .brain-section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 12px 2px 8px;
+  margin: 0 -22px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--brain-line);
 }
 .brain-section-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--brain-ink);
+  white-space: nowrap;
+}
+.brain-section-head h2 i {
+  font-size: 1.15rem;
+  color: var(--brain-ink);
+}
+/* 「更多 >」仅移动端显示（桌面右侧是分类 tab，避免拥挤） */
+.brain-section-more {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--brain-blue);
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brain-section-more i {
+  font-size: 0.75rem;
 }
 .brain-filters {
   display: flex;
@@ -400,6 +427,7 @@ footer.footer a {
   font-weight: 700;
 }
 .brain-posts {
+  margin-top: 12px;
   padding: 2px 22px;
 }
 .brain-post {
@@ -884,8 +912,14 @@ aside.toc {
   .brain-explore-section {
     padding: 14px 16px;
   }
+  /* 移动端卡片左右 padding 16px，标题栏负 margin/内边距同步；
+     tab 胶囊隐藏（上方规则），右侧改为「更多 >」 */
   .brain-section-head {
-    margin: 12px 2px 8px;
+    margin: 0 -16px;
+    padding: 13px 16px;
+  }
+  .brain-section-more {
+    display: inline-flex;
   }
   .brain-hero {
     padding: 8px 4px 0;

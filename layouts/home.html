@@ -61,17 +61,19 @@
         </section>
         {{- end }}
 
-        <div class="brain-section-head">
-          <h2>最新文章</h2>
-          <div class="brain-filters" role="tablist" aria-label="按分类筛选">
-            <button type="button" class="brain-filter active" data-filter="all">全部</button>
-            {{- range .Site.Taxonomies.categories.ByCount }}
-            <button type="button" class="brain-filter" data-filter="{{ .Page.Title }}">{{ .Page.Title }}</button>
-            {{- end }}
-          </div>
-        </div>
-
         <div class="brain-card brain-posts">
+          {{- /* 标题栏在白卡内部顶部（参考图格式）：左图标+标题，
+                 右桌面分类 tab / 移动端「更多 >」，下方发丝线分隔列表 */ -}}
+          <div class="brain-section-head">
+            <h2><i class="fa-regular fa-newspaper" aria-hidden="true"></i>最新文章</h2>
+            <div class="brain-filters" role="tablist" aria-label="按分类筛选">
+              <button type="button" class="brain-filter active" data-filter="all">全部</button>
+              {{- range .Site.Taxonomies.categories.ByCount }}
+              <button type="button" class="brain-filter" data-filter="{{ .Page.Title }}">{{ .Page.Title }}</button>
+              {{- end }}
+            </div>
+            <a class="brain-section-more" href="/posts/">更多 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+          </div>
           {{- range $pages.Pages }}
             {{- .Render "summary" -}}
           {{- end }}
