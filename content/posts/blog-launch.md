@@ -10,6 +10,7 @@ categories:
   - 随笔
 collections:
   - 博客搭建
+featured_image_preview: /images/uploads/bird.jpg
 description: 折腾了一上午，我的博客终于上线了。记录一下它是怎么搭起来的。
 ---
 
