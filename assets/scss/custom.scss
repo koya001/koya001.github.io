@@ -378,7 +378,8 @@ footer.footer a {
   padding: 14px 22px;
   border-bottom: 1px solid var(--brain-line);
 }
-.brain-section-head h2 {
+.brain-section-head h2,
+.brain-section-head h1 {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -388,7 +389,8 @@ footer.footer a {
   color: var(--brain-ink);
   white-space: nowrap;
 }
-.brain-section-head h2 i {
+.brain-section-head h2 i,
+.brain-section-head h1 i {
   font-size: 1.15rem;
   color: var(--brain-ink);
 }
@@ -952,5 +954,238 @@ aside.toc {
   .wrapper main.fi-container > .page.single,
   .wrapper main.fi-container > .page.archive {
     padding: 20px 16px;
+  }
+}
+
+/* ---------- 列表页（文章/分类/标签/合集及 term 页） ---------- */
+/* 卡片复用 .brain-posts 的内边距与标题栏负 margin 对齐规则；
+   单列居中限宽，避免宽屏下行过长 */
+.brain-list-card {
+  max-width: 1040px;
+  margin: 12px auto 0;
+}
+.brain-list-count {
+  color: var(--brain-faint);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.brain-list-count strong {
+  color: var(--brain-blue);
+  font-size: 1.05rem;
+}
+/* 紧凑文章行 */
+.brain-row {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  align-items: flex-start;
+}
+.brain-row + .brain-row {
+  border-top: 1px solid var(--brain-line);
+}
+.brain-row-thumb {
+  flex: none;
+  width: 104px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+.brain-row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.brain-row-thumb-char {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+}
+.brain-row-main {
+  flex: 1;
+  min-width: 0;
+}
+.brain-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brain-row-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  min-width: 0;
+}
+.brain-row-title a {
+  color: var(--brain-ink);
+  text-decoration: none;
+}
+.brain-row-title a:hover {
+  color: var(--brain-blue);
+}
+.brain-row-title .brain-badge {
+  margin-left: 0;
+}
+.brain-row-date {
+  flex: none;
+  color: var(--brain-faint);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.brain-row-summary {
+  margin: 5px 0 0;
+  color: var(--brain-mut);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.brain-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 7px;
+  font-size: 0.82rem;
+  color: var(--brain-faint);
+}
+.brain-row-tag {
+  color: var(--brain-mut);
+  text-decoration: none;
+}
+.brain-row-tag:hover {
+  color: var(--brain-blue);
+}
+/* 分类/标签/合集总览行：整行可点 */
+.brain-term-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 -10px;
+  padding: 13px 10px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+.brain-term-row + .brain-term-row {
+  border-top: 1px solid var(--brain-line);
+  border-radius: 0;
+}
+.brain-term-row:hover {
+  background: var(--brain-hover);
+}
+.brain-term-row .brain-cat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+.brain-term-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brain-term-name {
+  color: var(--brain-ink);
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+.brain-term-row:hover .brain-term-name {
+  color: var(--brain-blue);
+}
+.brain-term-sub {
+  color: var(--brain-faint);
+  font-size: 0.83rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brain-term-count {
+  flex: none;
+  color: var(--brain-mut);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.brain-term-arrow {
+  flex: none;
+  color: var(--brain-faint);
+  font-size: 0.8rem;
+}
+/* 分页居中，与列表卡同宽对齐 */
+.brain-list-page .pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 1040px;
+  margin: 16px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.brain-list-page .pagination .page-link {
+  display: inline-flex;
+  border: 1px solid var(--brain-line);
+  border-radius: 999px;
+  background: var(--brain-card);
+  overflow: hidden;
+}
+.brain-list-page .pagination .page-link a {
+  padding: 6px 15px;
+  color: var(--brain-mut);
+  text-decoration: none;
+}
+.brain-list-page .pagination .page-item.active .page-link {
+  background: var(--brain-blue-strong);
+  border-color: var(--brain-blue-strong);
+}
+.brain-list-page .pagination .page-item.active .page-link a {
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .brain-row {
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .brain-row-thumb {
+    width: 76px;
+    height: 56px;
+    border-radius: 8px;
+  }
+  .brain-row-thumb-char {
+    font-size: 0.95rem;
+  }
+  /* 标题与日期上下排，避免窄屏挤压 */
+  .brain-row-top {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brain-row-title {
+    font-size: 1.02rem;
+  }
+  .brain-row-date {
+    font-size: 0.78rem;
+  }
+  .brain-row-summary {
+    font-size: 0.88rem;
+  }
+  .brain-term-row {
+    gap: 12px;
+    padding: 12px 10px;
+  }
+  .brain-term-row .brain-cat-icon {
+    width: 34px;
+    height: 34px;
   }
 }

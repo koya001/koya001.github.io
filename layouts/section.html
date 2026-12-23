@@ -1,0 +1,27 @@
+{{- /* 文章列表页（/posts/）：与首页一致的白卡列表形式，覆盖 FixIt section.html */ -}}
+{{- define "title" -}}
+  {{- title (.Params.Title | default ((T .Section) | default .Section | dict "Some" | T "allSome")) -}}
+  {{- if .Site.Params.with_site_title }} {{ .Site.Params.title_delimiter }} {{ .Site.Title }}{{- end -}}
+{{- end -}}
+
+{{- define "content" -}}
+  {{- $titles := dict "posts" "文章" -}}
+  {{- $icons := dict "posts" "fa-regular fa-file-lines" -}}
+  {{- $pages := .Paginate .Pages 10 -}}
+  <div class="page brain-list-page">
+    <div class="brain-card brain-posts brain-list-card">
+      {{- partial "brain/list-head.html" (dict
+        "Icon" (index $icons .Section | default "fa-regular fa-file-lines")
+        "Title" (index $titles .Section | default .Title)
+        "Count" (len .Pages)
+        "Unit" "篇"
+      ) -}}
+      {{- range $pages.Pages }}
+        {{- partial "brain/post-row.html" . -}}
+      {{- else }}
+      <p class="brain-posts-empty">暂时没有文章。</p>
+      {{- end }}
+    </div>
+    {{- partial "base/paginator.html" . -}}
+  </div>
+{{- end -}}

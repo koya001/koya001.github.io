@@ -1,0 +1,37 @@
+{{- /* 紧凑文章列表行：小缩略图 + 标题/一行摘要/元信息，日期右对齐
+     无封面时用蓝/深灰/橙渐变占位 + 标题首字（与首页 summary 同配色逻辑） */ -}}
+{{- $cats := .GetTerms "categories" -}}
+{{- $cover := .Params.featured_image_preview -}}
+{{- if not $cover }}{{ with .Params.cover }}{{ $cover = .image }}{{ end }}{{ end -}}
+{{- $variants := slice "blue" "dark" "orange" -}}
+{{- $variant := index $variants (mod (len .Title) 3) -}}
+{{- $allPosts := where .Site.RegularPages "Section" "posts" -}}
+{{- $isLatest := eq .RelPermalink (index $allPosts 0).RelPermalink -}}
+{{- $collections := .GetTerms "collections" -}}
+<article class="brain-row" itemscope itemtype="http://schema.org/Article">
+  <a class="brain-row-thumb{{ if not $cover }} brain-cover-{{ $variant }}{{ end }}" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{- if $cover }}
+    <img src="{{ $cover | relURL }}" alt="" loading="lazy" decoding="async">
+    {{- else }}
+    <span class="brain-row-thumb-char">{{ substr .Title 0 2 }}</span>
+    {{- end }}
+  </a>
+  <div class="brain-row-main">
+    <div class="brain-row-top">
+      <h2 class="brain-row-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- if $isLatest }}<span class="brain-badge brain-badge-orange">最新</span>{{ end }}
+        {{- with index $collections 0 }}<span class="brain-badge brain-badge-blue">{{ .LinkTitle }}</span>{{ end }}
+      </h2>
+      <time class="brain-row-date" datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time>
+    </div>
+    {{- $text := .Summary | plainify | strings.TrimSpace -}}
+    {{- if not $text }}{{ $text = .Description | plainify | strings.TrimSpace }}{{ end }}
+    {{- with $text }}<p class="brain-row-summary">{{ . | truncate 90 }}</p>{{ end }}
+    <div class="brain-row-meta">
+      {{- with index $cats 0 }}<a class="brain-post-cat" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      {{- range .GetTerms "tags" }}<a class="brain-row-tag" href="{{ .RelPermalink }}"># {{ .LinkTitle }}</a>{{ end }}
+      <span>约 {{ .ReadingTime }} 分钟</span>
+    </div>
+  </div>
+</article>

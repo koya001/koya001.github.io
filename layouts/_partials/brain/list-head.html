@@ -1,0 +1,7 @@
+{{- /* 列表页卡内标题栏（与首页「最新文章」同格式）：
+     左线条图标 + 粗体标题，右总数，下方发丝线分隔（.brain-section-head 样式）
+     入参 dict: Icon / Title / Count（数字）/ Unit（如「篇」「个分类」） */ -}}
+<div class="brain-section-head">
+  <h1><i class="{{ .Icon }}" aria-hidden="true"></i>{{ .Title }}</h1>
+  <span class="brain-list-count">共 <strong>{{ .Count }}</strong> {{ .Unit }}</span>
+</div>

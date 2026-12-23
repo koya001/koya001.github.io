@@ -1,0 +1,27 @@
+{{- /* 分类/标签/合集 term 页（如 /categories/随笔/）：白卡列表形式，覆盖 FixIt term.html */ -}}
+{{- define "title" -}}
+  {{- .Title }} - {{ T .Data.Singular | default .Data.Singular -}}
+  {{- if .Site.Params.with_site_title }} {{ .Site.Params.title_delimiter }} {{ .Site.Title }}{{- end -}}
+{{- end -}}
+
+{{- define "content" -}}
+  {{- $icons := dict "categories" "fa-regular fa-folder-open" "tags" "fa-solid fa-tag" "collections" "fa-solid fa-layer-group" -}}
+  {{- $kinds := dict "categories" "分类" "tags" "标签" "collections" "合集" -}}
+  {{- $pages := .Paginate .Pages 10 -}}
+  <div class="page brain-list-page">
+    <div class="brain-card brain-posts brain-list-card">
+      {{- partial "brain/list-head.html" (dict
+        "Icon" (index $icons .Data.Plural | default "fa-regular fa-file-lines")
+        "Title" .Title
+        "Count" (len .Pages)
+        "Unit" "篇"
+      ) -}}
+      {{- range $pages.Pages }}
+        {{- partial "brain/post-row.html" . -}}
+      {{- else }}
+      <p class="brain-posts-empty">这个{{ index $kinds .Data.Plural | default "" }}下暂时没有文章。</p>
+      {{- end }}
+    </div>
+    {{- partial "base/paginator.html" . -}}
+  </div>
+{{- end -}}
