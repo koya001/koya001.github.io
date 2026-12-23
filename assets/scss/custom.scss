@@ -46,7 +46,7 @@ body {
   width: 100%;
   max-width: 1360px;
   margin-inline: auto;
-  padding: 6px 20px 40px;
+  padding: 4px 20px 32px;
   box-sizing: border-box;
   justify-content: flex-start;
 }
@@ -79,7 +79,9 @@ footer.footer a {
   width: 218px;
   height: 100dvh;
   line-height: normal;
-  z-index: 60;
+  /* 主题 #mask.is-blur 的 z-index 为 199（fixed 200-1），页眉须在其上（主题原生 header 为 200），
+     否则点菜单后遮罩盖住顶栏与抽屉、全局模糊无法点选 */
+  z-index: 210;
   display: flex;
   flex-direction: column;
   padding: 30px 16px 22px;
@@ -205,7 +207,7 @@ footer.footer a {
   width: 100%;
   max-width: 1360px;
   margin-inline: auto;
-  padding: 14px 20px 8px;
+  padding: 10px 20px 6px;
   box-sizing: border-box;
   background: color-mix(in srgb, var(--brain-bg) 88%, transparent);
   backdrop-filter: blur(10px);
@@ -277,7 +279,7 @@ footer.footer a {
 .brain-home-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 18px;
+  gap: 12px;
   align-items: start;
 }
 /* 简介区去卡片化：透明背景；左右内边距加大，使左侧文字与右侧头像向中间靠拢 */
@@ -286,7 +288,7 @@ footer.footer a {
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  padding: 12px 64px 4px;
+  padding: 8px 64px 0;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -297,7 +299,7 @@ footer.footer a {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 .brain-hero-author .brain-author {
   padding-inline: 0;
@@ -343,7 +345,7 @@ footer.footer a {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 26px;
-  margin-top: 14px;
+  margin-top: 10px;
   color: var(--brain-faint);
   font-size: 0.9rem;
 }
@@ -370,7 +372,7 @@ footer.footer a {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 20px 2px 12px;
+  margin: 12px 2px 8px;
 }
 .brain-section-head h2 {
   margin: 0;
@@ -403,8 +405,8 @@ footer.footer a {
 .brain-post {
   display: grid;
   grid-template-columns: 196px minmax(0, 1fr);
-  gap: 20px;
-  padding: 18px 0;
+  gap: 16px;
+  padding: 14px 0;
 }
 .brain-post[hidden] {
   display: none;
@@ -528,13 +530,13 @@ footer.footer a {
 .brain-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
   position: sticky;
   top: 76px;
   min-width: 0;
 }
 .brain-about-card {
-  padding: 18px 20px;
+  padding: 14px 18px;
 }
 .brain-about-card h3,
 .brain-explore-head h3 {
@@ -547,7 +549,7 @@ footer.footer a {
   line-height: 1.7;
 }
 .brain-explore-section {
-  padding: 16px 18px;
+  padding: 12px 16px;
 }
 .brain-explore-section + .brain-explore-section {
   border-top: 1px solid var(--brain-line);
@@ -752,7 +754,7 @@ aside.toc {
     position: fixed;
     inset: 0 0 auto 0;
     height: 56px;
-    z-index: 70;
+    z-index: 210; /* 同上：须压过主题 #mask.is-blur 的 199 */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -765,20 +767,36 @@ aside.toc {
     font-size: 1.3rem;
     padding-inline: 0;
   }
+  /* nav 只是抽屉 ul 的容器：display:contents 使其不占 flex 位置，
+     否则 space-between 会把右侧按钮组挤到中间、右端留空 */
+  .brain-mobile-bar > nav {
+    display: contents;
+  }
   .brain-mobile-actions {
     display: flex;
     align-items: center;
     gap: 6px;
+    margin-left: auto;
+    flex: none;
   }
   .brain-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
     width: 38px;
     height: 38px;
     border: 0;
     border-radius: 50%;
-    background: none;
+    background: var(--brain-hover);
     color: var(--brain-ink);
-    font-size: 1rem;
+    font-size: 1.05rem;
+    line-height: 1;
     cursor: pointer;
+  }
+  .brain-icon-btn i {
+    display: block;
+    line-height: 1;
   }
   .brain-mobile-menu {
     position: fixed;
@@ -850,11 +868,11 @@ aside.toc {
   }
   .brain-home-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 10px;
   }
   .brain-sidebar {
     position: static;
-    gap: 14px;
+    gap: 10px;
   }
   .brain-about-card {
     padding: 16px;
@@ -863,10 +881,10 @@ aside.toc {
     padding: 14px 16px;
   }
   .brain-section-head {
-    margin: 18px 2px 10px;
+    margin: 12px 2px 8px;
   }
   .brain-hero {
-    padding: 12px 4px 2px;
+    padding: 8px 4px 0;
     gap: 16px;
   }
   .brain-hero h1 {
@@ -887,7 +905,7 @@ aside.toc {
   .brain-post {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    padding: 16px 0;
+    padding: 12px 0;
   }
   .brain-post-cover {
     height: 160px;

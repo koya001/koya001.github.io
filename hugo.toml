@@ -130,13 +130,13 @@ summaryLength = 70
     GitHub = "koya001"
     RSS = true
 
-  # TypeIt 打字机（主题原生）：循环轮播副标题
+  # TypeIt 打字机（主题原生）：进站只打一遍，打完停留在完整文案（不循环）
   [params.typeit]
     speed = 90
     cursor_speed = 1000
     cursor_char = "|"
     duration = -1
-    loop = true
+    loop = false
 
   [params.related]
     enable = true
