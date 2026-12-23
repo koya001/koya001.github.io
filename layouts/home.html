@@ -30,6 +30,12 @@
     {{- end -}}
   {{- end -}}
 
+  <style>
+    .home.posts .home-posts .summary{height:13rem;overflow:hidden}
+    .home.posts .home-posts .summary .summary-body{overflow:hidden}
+    .home.posts .home-posts .summary .single-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .home.posts .home-posts .summary .content{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  </style>
   <div class="page home{{ if $postsEnabled }} posts{{ end }}"{{ if $postsEnabled }} data-posts-columns="{{ $columns }}"{{ end }}>
     {{- /* Only show profile and content on first page */ -}}
     {{- if (not $profile.only_first_page) | or (eq $.Paginator.PageNumber 1) -}}
