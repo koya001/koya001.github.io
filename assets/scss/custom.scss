@@ -89,3 +89,8 @@
   padding: 0.15rem 0.6rem;
   font-size: 0.875rem;
 }
+.wrapper main aside.home-sidebar {
+  display: flex !important;
+  padding: 0;
+  max-width: none;
+}
