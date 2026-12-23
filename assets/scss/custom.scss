@@ -2,8 +2,10 @@
 
 /* 首页简介与热力图左右排列（桌面端） */
 @media (min-width: 1024px) {
-  .home-profile {
+  .home-profile[data-fullscreen] {
     display: grid;
+    min-height: unset;
+    padding: 2.5rem 0;
     grid-template-columns: 300px minmax(0, 1fr);
     column-gap: 48px;
     align-items: center;
