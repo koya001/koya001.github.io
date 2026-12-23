@@ -700,8 +700,11 @@ html[data-theme-mode='dark'] .brain-switch-dot {
 }
 
 /* ---------- 内页一致性：文章 / 列表 / 归档 / 关于 ---------- */
-.page.single,
-.page.archive {
+/* 选择器须带 .wrapper main.fi-container > 前缀：否则权重 (0,2,0) 压不过
+   上方 .wrapper main.fi-container > .page 的 padding-inline:0 (0,3,1)，
+   文章/归档白卡的左右内边距会被清零、正文贴边 */
+.wrapper main.fi-container > .page.single,
+.wrapper main.fi-container > .page.archive {
   background: var(--brain-card);
   border: 1px solid var(--brain-line);
   border-radius: var(--brain-radius);
@@ -899,8 +902,9 @@ aside.toc {
   .brain-post-cover {
     height: 160px;
   }
-  .page.single,
-  .page.archive {
+  /* 同上：带前缀压过 .page 的 padding-inline:0，移动端左右各 20px */
+  .wrapper main.fi-container > .page.single,
+  .wrapper main.fi-container > .page.archive {
     padding: 24px 20px;
   }
 }
