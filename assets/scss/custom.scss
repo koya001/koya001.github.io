@@ -516,7 +516,7 @@ footer.footer a {
   flex-wrap: wrap;
   gap: 8px 12px;
   margin: 8px 0 6px;
-  font-size: 1.28rem;
+  font-size: 1rem;
   line-height: 1.4;
 }
 .brain-post-title a {
@@ -1230,7 +1230,7 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   flex-wrap: wrap;
   gap: 6px 10px;
   margin: 0;
-  font-size: 1.12rem;
+  font-size: 1rem;
   line-height: 1.45;
   min-width: 0;
 }
@@ -1308,7 +1308,7 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
 .brain-term-name {
   color: var(--brain-ink);
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1rem;
 }
 .brain-term-row:hover .brain-term-name {
   color: var(--brain-blue);
@@ -1393,7 +1393,7 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
     gap: 2px;
   }
   .brain-row-title {
-    font-size: 1.02rem;
+    font-size: 1rem;
   }
   .brain-row-date {
     font-size: 0.78rem;
@@ -1469,7 +1469,7 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   flex: 1;
   min-width: 0;
   color: var(--brain-ink);
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.5;
   white-space: nowrap;
   overflow: hidden;
@@ -1529,7 +1529,7 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
     gap: 2px;
   }
   .brain-list-grid .brain-row-title {
-    font-size: 1.02rem;
+    font-size: 1rem;
   }
   .brain-list-grid .brain-row-date {
     font-size: 0.8rem;
