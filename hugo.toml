@@ -19,7 +19,7 @@ timeZone = "Asia/Shanghai"
   category = "categories"
 
 [outputs]
-  home = ["html", "rss", "search"]
+  home = ["html", "rss", "archives", "search"]
 
 [markup]
   [markup.highlight]
