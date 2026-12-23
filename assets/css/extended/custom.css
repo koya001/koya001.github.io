@@ -411,3 +411,13 @@ body.list, body {
     .profile-card { padding: 18px; }
     .footer { padding: 16px 12px; text-align: center; }
 }
+
+/* 菜单图标 */
+.menu a span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.menu a svg {
+    flex: none;
+}
