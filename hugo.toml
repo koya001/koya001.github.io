@@ -1,5 +1,5 @@
 baseURL = "https://koya001.github.io/"
-title = "Be 的博客"
+title = "Brain的博客"
 locale = "zh-CN"
 defaultContentLanguage = "zh-cn"
 hasCJKLanguage = true
@@ -95,7 +95,7 @@ summaryLength = 70
     desktop_mode = "sticky"
     mobile_mode = "auto"
     [params.header.title]
-      name = "Be 的博客"
+      name = "Brain的博客"
     [params.header.subtitle]
       name = "慢慢写，认真生活"
 
