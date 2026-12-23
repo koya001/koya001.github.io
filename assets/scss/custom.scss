@@ -159,11 +159,6 @@ footer.footer a {
   background: var(--brain-blue-light);
   color: var(--brain-blue);
 }
-.brain-rail-foot {
-  margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px solid var(--brain-line);
-}
 .brain-author {
   display: flex;
   align-items: center;
@@ -181,11 +176,6 @@ footer.footer a {
 .brain-author-id {
   font-size: 0.78rem;
   color: var(--brain-faint);
-}
-.brain-rail-btns {
-  display: flex;
-  gap: 10px;
-  margin-top: 14px;
 }
 .brain-btn {
   display: inline-flex;
@@ -211,13 +201,11 @@ footer.footer a {
   background: var(--brain-blue-strong);
   color: #fff;
 }
-.brain-theme-row {
-  display: flex;
+.brain-theme-inline {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 16px;
-  padding: 4px 6px;
+  gap: 10px;
+  padding: 4px 2px;
   background: none;
   border: 0;
   color: var(--brain-mut);
@@ -347,12 +335,27 @@ html[data-theme-mode='dark'] .brain-switch-dot {
   gap: 24px;
   align-items: start;
 }
+/* 简介区去卡片化：透明背景，标题左缘与下方文章卡左缘对齐 */
 .brain-hero {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 28px 32px;
+  padding: 12px 2px 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.brain-hero-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 20px;
+}
+.brain-hero-author .brain-author {
+  padding-inline: 0;
 }
 .brain-hero h1 {
   margin: 0 0 10px;
@@ -760,7 +763,7 @@ aside.toc {
     gap: 18px;
   }
   .brain-hero {
-    padding: 24px;
+    padding: 10px 2px 2px;
   }
 }
 @media (max-width: 900px) {
@@ -878,7 +881,7 @@ aside.toc {
     position: static;
   }
   .brain-hero {
-    padding: 24px 22px;
+    padding: 14px 2px 2px;
   }
   .brain-hero h1 {
     font-size: 1.55rem;

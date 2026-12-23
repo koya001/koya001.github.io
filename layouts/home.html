@@ -15,8 +15,8 @@
     <div class="brain-home-grid">
       <div class="brain-home-main">
         {{- if eq $pages.PageNumber 1 }}
-        {{- /* 简介白卡 */ -}}
-        <section class="brain-card brain-hero">
+        {{- /* 简介区：透明无卡，作者块（原左栏栏底）整合于统计下方 */ -}}
+        <section class="brain-hero">
           <div class="brain-hero-text">
             <h1>{{ $profile.title }}</h1>
             <p>{{ $profile.subtitle }}</p>
@@ -25,6 +25,21 @@
               <span><strong>{{ len .Site.Taxonomies.categories }}</strong> 个分类</span>
               <span><strong>{{ len .Site.Taxonomies.tags }}</strong> 个标签</span>
               <span><strong>{{ $firstYear }}</strong> 年建站</span>
+            </div>
+            <div class="brain-hero-author">
+              <div class="brain-author">
+                <img src="{{ .Site.Params.author.avatar }}" alt="Be" width="40" height="40" loading="lazy">
+                <div>
+                  <div class="brain-author-name">Be</div>
+                  <div class="brain-author-id">@koya001</div>
+                </div>
+              </div>
+              <a class="brain-btn brain-btn-dark" href="https://github.com/koya001" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="brain-btn brain-btn-light" href="{{ "/index.xml" | relURL }}">RSS</a>
+              <button type="button" class="theme-switch brain-theme-inline" aria-label="切换深色模式" title="切换深色模式">
+                <span>深色模式</span>
+                <span class="brain-switch" aria-hidden="true"><span class="brain-switch-dot"></span></span>
+              </button>
             </div>
           </div>
           <div class="brain-hero-avatar">
