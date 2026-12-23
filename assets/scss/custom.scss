@@ -21,6 +21,12 @@
   --brain-hover: light-dark(#f0efec, #262a34);
   --brain-track: light-dark(#f0efec, #2a2e38);
   --brain-radius: 14px;
+  /* 整体窄屏外壳（瓜奇式居中容器）：左栏 + 内容总宽上限，
+     改这一处即可调全站宽度；内容宽 = 外壳 - 左栏 */
+  --brain-shell: 1440px;
+  --brain-shell-half: 720px; /* = --brain-shell / 2，避免 CSS 除法兼容问题 */
+  --brain-rail-w: 218px;
+  --brain-content-w: calc(var(--brain-shell) - var(--brain-rail-w));
   --brain-shadow: 0 6px 24px light-dark(rgba(60, 55, 45, 0.06), rgba(0, 0, 0, 0.35));
 }
 
@@ -37,14 +43,19 @@ body {
 /* ---------- 整体骨架 ---------- */
 .wrapper {
   /* 主题 .wrapper{width:100%} 且无全局 border-box，
-     不加 box-sizing 时 padding-left 会把页面撑出 218px 横向溢出 */
+     不加 box-sizing 时 padding-left 会把页面撑出 218px 横向溢出。
+     窄屏居中：外壳限宽 --brain-shell 并水平居中，左栏 fixed
+     跟随外壳左缘（见 .brain-rail 的 left），两侧留米白底；
+     视口 ≤ 外壳宽时自然满宽。 */
   box-sizing: border-box;
-  padding-left: 218px;
+  max-width: var(--brain-shell);
+  margin-inline: auto;
+  padding-left: var(--brain-rail-w);
 }
 /* 选择器权重须压过主题 .wrapper main.fi-container（padding-inline/justify） */
 .wrapper main.fi-container {
   width: 100%;
-  max-width: 1360px;
+  max-width: var(--brain-content-w);
   margin-inline: auto;
   padding: 4px 20px 32px;
   box-sizing: border-box;
@@ -60,6 +71,11 @@ body {
   display: none !important;
 }
 footer.footer {
+  /* 与内容区同宽对齐（wrapper 已留左栏 padding，此处再限宽居中兜底） */
+  width: 100%;
+  max-width: var(--brain-content-w);
+  margin-inline: auto;
+  box-sizing: border-box;
   margin-top: auto;
   padding: 20px;
   text-align: center;
@@ -75,8 +91,11 @@ footer.footer a {
    line-height:var(--fi-header-height)}，否则左栏被压成一条 55px 横条、菜单全被裁切 */
 #header-desktop.brain-rail {
   position: fixed;
-  inset: 0 auto 0 0;
-  width: 218px;
+  /* 跟随居中外壳左缘：大屏时不再贴屏幕边缘，与内容一起居中；
+     视口 ≤ 外壳宽时 max() 收为 0 贴边。% 以初始包含块（不含滚动条）
+     为基准，与 .wrapper 的 margin-inline:auto 居中对齐。 */
+  inset: 0 auto 0 max(0px, calc(50% - var(--brain-shell-half)));
+  width: var(--brain-rail-w);
   height: 100dvh;
   line-height: normal;
   /* 主题 #mask.is-blur 的 z-index 为 199（fixed 200-1），页眉须在其上（主题原生 header 为 200），
@@ -205,7 +224,7 @@ footer.footer a {
   justify-content: space-between;
   gap: 16px;
   width: 100%;
-  max-width: 1360px;
+  max-width: var(--brain-content-w);
   margin-inline: auto;
   padding: 10px 20px 6px;
   box-sizing: border-box;
