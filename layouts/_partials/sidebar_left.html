@@ -1,0 +1,34 @@
+<aside class="sidebar sidebar-left" aria-label="左侧栏">
+    <div class="widget profile-card">
+        <div class="profile-avatar" aria-hidden="true">B</div>
+        <div class="profile-name">{{ site.Params.author }}</div>
+        <p class="profile-bio">{{ site.Params.description }}</p>
+        {{- partial "social_icons.html" (dict "align" "center") }}
+        <div class="profile-stats">
+            <span><strong>{{ len (where site.RegularPages "Section" "posts") }}</strong>文章</span>
+            <span><strong>{{ len site.Taxonomies.tags }}</strong>标签</span>
+            <span><strong>{{ len site.Taxonomies.categories }}</strong>分类</span>
+        </div>
+    </div>
+
+    <nav class="widget" aria-label="站点导航">
+        <h3 class="widget-title">导航</h3>
+        <ul class="widget-list nav-list">
+            <li><a href="{{ "/" | absLangURL }}">首页</a></li>
+            {{- range site.Menus.main }}
+            <li><a href="{{ .URL | absLangURL }}">{{ .Name }}</a></li>
+            {{- end }}
+        </ul>
+    </nav>
+
+    {{- with site.Taxonomies.categories }}
+    <div class="widget">
+        <h3 class="widget-title">分类</h3>
+        <ul class="widget-list">
+            {{- range $name, $pages := . }}
+            <li><a href="{{ printf "/categories/%s/" ($name | urlize) | absLangURL }}">{{ $name }}<span class="widget-count">{{ len $pages }}</span></a></li>
+            {{- end }}
+        </ul>
+    </div>
+    {{- end }}
+</aside>

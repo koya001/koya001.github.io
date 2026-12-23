@@ -1,0 +1,245 @@
+/* ===== 三栏布局 + 顶部导航栏 + 搜索框 ===== */
+:root {
+    --nav-width: 1400px;
+    --main-width: 760px;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--theme) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-nav {
+    max-width: var(--nav-width);
+    gap: 16px;
+}
+
+.nav-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: auto;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--entry);
+    color: var(--secondary);
+}
+
+.nav-search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--primary);
+    font-size: 14px;
+    width: 150px;
+}
+
+.nav-search:focus-within {
+    border-color: var(--secondary);
+}
+
+.layout-3col {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr) 300px;
+    gap: 24px;
+    max-width: var(--nav-width);
+    margin: 0 auto;
+    padding: 24px;
+    align-items: start;
+}
+
+.layout-3col .main {
+    max-width: var(--main-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    min-width: 0;
+}
+
+.sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.widget {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+}
+
+.widget-title {
+    font-size: 15px;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-card {
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 76px;
+    height: 76px;
+    margin: 4px auto 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #4f7cff, #9b5cff);
+}
+
+.profile-name {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.profile-bio {
+    color: var(--secondary);
+    font-size: 14px;
+    margin: 6px 0 10px;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+.profile-stats strong {
+    display: block;
+    font-size: 18px;
+    color: var(--primary);
+}
+
+.widget-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.widget-list li + li {
+    margin-top: 8px;
+}
+
+.widget-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--primary);
+    font-size: 15px;
+}
+
+.widget-list a:hover {
+    color: var(--secondary);
+}
+
+.widget-count {
+    font-size: 12px;
+    color: var(--secondary);
+    background: var(--code-bg);
+    border-radius: 999px;
+    padding: 1px 8px;
+}
+
+.recent-list a {
+    display: block;
+}
+
+.recent-list time {
+    display: block;
+    font-size: 12px;
+    color: var(--secondary);
+    margin-top: 2px;
+}
+
+.sidebar-search {
+    display: flex;
+    gap: 8px;
+}
+
+.sidebar-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--theme);
+    color: var(--primary);
+    outline: none;
+}
+
+.sidebar-search button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--theme);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-cloud a {
+    font-size: 13px;
+    color: var(--primary);
+    background: var(--code-bg);
+    border-radius: 999px;
+    padding: 4px 12px;
+}
+
+.tag-cloud a:hover {
+    background: var(--border);
+}
+
+.tag-cloud sup {
+    color: var(--secondary);
+    margin-inline-start: 3px;
+}
+
+/* 中等屏幕：隐藏右栏，两栏 */
+@media (max-width: 1200px) {
+    .layout-3col {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+    .sidebar-right {
+        display: none;
+    }
+}
+
+/* 小屏幕：单栏，隐藏侧栏，保留顶部导航与搜索 */
+@media (max-width: 860px) {
+    .layout-3col {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px;
+    }
+    .sidebar-left {
+        display: none;
+    }
+    .nav-search input {
+        width: 90px;
+    }
+}
