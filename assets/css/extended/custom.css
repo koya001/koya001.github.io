@@ -19,30 +19,8 @@
     gap: 16px;
 }
 
-.nav-search {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-inline-start: auto;
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--entry);
-    color: var(--secondary);
-}
 
-.nav-search input {
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--primary);
-    font-size: 14px;
-    width: 150px;
-}
 
-.nav-search:focus-within {
-    border-color: var(--secondary);
-}
 
 .layout-3col {
     display: grid;
@@ -238,8 +216,5 @@
     }
     .sidebar-left {
         display: none;
-    }
-    .nav-search input {
-        width: 90px;
     }
 }
