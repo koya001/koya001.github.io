@@ -1,0 +1,35 @@
+backend:
+  name: github
+  repo: koya001/koya001.github.io
+  branch: main
+
+locale: zh_Hans
+site_url: https://koya001.github.io
+media_folder: static/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: content/posts
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 日期, name: date, widget: datetime }
+      - { label: 草稿, name: draft, widget: boolean, default: false }
+      - { label: 标签, name: tags, widget: list, required: false }
+      - { label: 分类, name: categories, widget: list, required: false }
+      - { label: 合集, name: collections, widget: list, required: false }
+      - { label: 简介, name: description, widget: string, required: false }
+      - { label: 正文, name: body, widget: markdown }
+  - name: pages
+    label: 页面
+    files:
+      - label: 关于
+        name: about
+        file: content/about.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: 正文, name: body, widget: markdown }
