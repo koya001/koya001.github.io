@@ -1,26 +1,2 @@
 @import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css");
 
-/* 首页简介与热力图左右排列（桌面端） */
-@media (min-width: 1024px) {
-  .home-profile[data-fullscreen] {
-    display: grid;
-    min-height: unset;
-    padding: 2.5rem 0;
-    grid-template-columns: 300px minmax(0, 1fr);
-    column-gap: 48px;
-    align-items: center;
-    text-align: center;
-  }
-  .home-profile .home-avatar,
-  .home-profile .home-title,
-  .home-profile .home-subtitle,
-  .home-profile .links {
-    grid-column: 1;
-  }
-  .home-profile .contribution-graph {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    margin: 0 !important;
-    overflow-x: auto;
-  }
-}
