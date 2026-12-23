@@ -5,6 +5,10 @@ draft: false
 tags: ["Hugo", "博客"]
 categories: ["随笔"]
 description: "这是我的第一篇博客文章。"
+cover:
+  image: "images/cover-hello.svg"
+  alt: "你好，Hugo"
+  hiddenInSingle: true
 ---
 
 这是我的第一篇博客文章。
