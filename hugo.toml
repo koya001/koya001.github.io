@@ -83,6 +83,8 @@ summaryLength = 70
 
 [params]
   version = "1.0.X"
+  # 资源文件名加哈希指纹，避免改样式后访客浏览器/CDN 缓存旧 CSS（2026-12-23 多次中招）
+  fingerprint = "sha256"
   description = "记录想法、生活与正在做的事。"
   keywords = ["博客", "Hugo", "FixIt"]
   summary_plainify = true
