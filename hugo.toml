@@ -1,0 +1,19 @@
+baseURL = "/"
+locale = "zh-CN"
+defaultContentLanguage = "zh-cn"
+title = "Be 的博客"
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  author = "Be"
+  description = "记录想法、生活与正在做的事。"
+  subtitle = "慢慢写，认真生活。"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
