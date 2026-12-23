@@ -1,2 +1,17 @@
 @import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css");
 
+
+/* 首页简介取消全屏占位，热力图拉满宽度 */
+.home .home-profile[data-fullscreen] {
+  min-height: unset;
+  padding: 2.5rem 0 0;
+  margin-bottom: 1rem;
+}
+.home-profile .contribution-graph {
+  width: 100%;
+  max-width: none;
+  align-self: stretch;
+}
+.home-profile .contribution-scroll {
+  overflow-x: hidden;
+}
