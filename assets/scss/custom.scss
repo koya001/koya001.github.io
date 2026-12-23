@@ -891,6 +891,32 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
 .brain-toc-extra .related-summary {
   padding: 0.45em 0.6em;
 }
+/* 文章内页（posts single，以始终存在的热门推荐卡识别，关于页无此卡不受影响）：
+   左对齐全站 1010 窄屏起点、向右扩展到约 1320，正文不再过窄。
+   左栏 left 仍按 --brain-shell-half(505) 计算，wrapper 左 margin 同公式，
+   故左栏/搜索框/正文卡左缘与首页、列表页同 x；仅右缘右移。
+   视口变窄时 wrapper 宽度自适应收缩（margin-left 随之减小至 0 贴边），不溢出。 */
+@media (min-width: 901px) {
+  body:has(.brain-hot-details) {
+    --brain-content-w: 1102px; /* 1320 - 左栏218，工具栏/页脚/main 随之变宽右对齐 */
+  }
+  body:has(.brain-hot-details) .wrapper {
+    max-width: 1320px;
+    margin-left: max(0px, calc(50% - var(--brain-shell-half)));
+    margin-right: auto;
+  }
+  body:has(.brain-hot-details) .wrapper main.fi-container:has(> .page.single) {
+    gap: 20px;
+  }
+  body:has(.brain-hot-details) .wrapper main.fi-container > .page.single {
+    padding-inline: 36px;
+  }
+  body:has(.brain-hot-details) .wrapper main.fi-container > aside.toc#toc-auto {
+    flex-basis: 240px;
+    width: 240px;
+    max-width: 240px;
+  }
+}
 .pagination .page-link {
   color: var(--brain-blue);
 }
