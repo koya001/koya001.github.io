@@ -3,6 +3,7 @@ title: "博客上线了"
 date: 2026-12-23T11:35:00+08:00
 draft: false
 tags: ["博客", "Hugo", "GitHub Pages"]
+collections: ["博客搭建"]
 categories: ["随笔"]
 description: "折腾了一上午，我的博客终于上线了。记录一下它是怎么搭起来的。"
 ---
