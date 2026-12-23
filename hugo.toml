@@ -46,10 +46,38 @@ summaryLength = 70
     [menus.main.params]
       icon = "fa-solid fa-file-lines"
   [[menus.main]]
+    identifier = "categories"
+    name = "分类"
+    url = "/categories/"
+    weight = 3
+    [menus.main.params]
+      icon = "fa-solid fa-border-all"
+  [[menus.main]]
+    identifier = "archives"
+    name = "归档"
+    url = "/archives/"
+    weight = 4
+    [menus.main.params]
+      icon = "fa-regular fa-clock"
+  [[menus.main]]
+    identifier = "collections"
+    name = "合集"
+    url = "/collections/"
+    weight = 5
+    [menus.main.params]
+      icon = "fa-solid fa-layer-group"
+  [[menus.main]]
+    identifier = "tags"
+    name = "标签"
+    url = "/tags/"
+    weight = 6
+    [menus.main.params]
+      icon = "fa-solid fa-tag"
+  [[menus.main]]
     identifier = "about"
     name = "关于"
     url = "/about/"
-    weight = 6
+    weight = 7
     [menus.main.params]
       icon = "fa-solid fa-circle-user"
 
@@ -80,7 +108,7 @@ summaryLength = 70
 
   [params.home.profile]
     enable = true
-    title = "你好，我是 Be 👋"
+    title = "你好，我是 Be"
     subtitle = "记录想法、生活与正在做的事，慢慢写，认真生活。"
     social = true
     contribution = false
@@ -108,3 +136,25 @@ summaryLength = 70
     global_font_family = '"LXGW WenKai Screen", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
     header_title_font_family = '"LXGW WenKai Screen", "PingFang SC", "Microsoft YaHei", sans-serif'
     code_font_family = '"JetBrains Mono", "Fira Code", Consolas, Monaco, monospace'
+    global_background_color = "#f7f6f3"
+    global_background_color_dark = "#16181d"
+    global_font_color = "#1a1a1e"
+    global_font_color_dark = "#eceef2"
+    global_font_secondary_color = "#6b7280"
+    global_font_secondary_color_dark = "#a7adb8"
+    global_link_color = "#2563eb"
+    global_link_color_dark = "#60a5fa"
+    global_link_hover_color = "#1d4ed8"
+    global_link_hover_color_dark = "#93c5fd"
+    global_border_color = "#e8e6e1"
+    global_border_color_dark = "#2c303a"
+    header_background_color = "#ffffff"
+    header_background_color_dark = "#1e2129"
+    menu_active_color = "#2563eb"
+    menu_active_color_dark = "#60a5fa"
+    single_link_color = "#2563eb"
+    single_link_color_dark = "#60a5fa"
+    single_link_hover_color = "#1d4ed8"
+    single_link_hover_color_dark = "#93c5fd"
+    selection_color = "rgba(37, 99, 235, 0.18)"
+    selection_color_dark = "rgba(96, 165, 250, 0.28)"

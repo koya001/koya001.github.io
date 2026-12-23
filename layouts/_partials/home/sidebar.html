@@ -1,35 +1,67 @@
-<aside class="home-sidebar" style="display:flex !important;flex-direction:column;gap:1rem;padding:0;max-width:none">
-  <section class="sidebar-widget">
-    <h3 class="sidebar-title"><i class="fa-solid fa-folder-tree" aria-hidden="true"></i> 分类</h3>
-    <ul class="sidebar-list">
-      {{- range .Site.Taxonomies.categories.ByCount }}
-      <li>
-        <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
-        <span class="sidebar-count">{{ .Count }}</span>
-      </li>
-      {{- end }}
-    </ul>
+{{- /* 右栏：关于本站卡 + 分类/标签/归档合并探索卡（标题无竖杠） */ -}}
+{{- $posts := where .Site.RegularPages "Section" "posts" -}}
+{{- $total := len $posts -}}
+{{- $colors := slice "orange" "blue" "gray" -}}
+<aside class="brain-sidebar">
+  <section class="brain-card brain-about-card">
+    <h3>关于本站</h3>
+    <p>一个慢慢写的个人博客，<br>记技术，也记生活。</p>
+    <a class="brain-btn brain-btn-blue" href="{{ "/about/" | relURL }}">了解更多 →</a>
   </section>
 
-  <section class="sidebar-widget">
-    <h3 class="sidebar-title"><i class="fa-solid fa-archive" aria-hidden="true"></i> 归档</h3>
-    <ul class="sidebar-list">
-      {{- $posts := where .Site.RegularPages "Section" "posts" }}
-      {{- range $posts.GroupByDate "2006年1月" }}
-      <li>
-        <a href="{{ "/archives/" | relURL }}">{{ .Key }}</a>
-        <span class="sidebar-count">{{ len .Pages }}</span>
-      </li>
+  <section class="brain-card brain-explore">
+    <div class="brain-explore-section">
+      <div class="brain-explore-head">
+        <h3>分类</h3>
+        <a href="{{ "/categories/" | relURL }}">全部 →</a>
+      </div>
+      {{- range $i, $term := .Site.Taxonomies.categories.ByCount }}
+      {{- $color := index $colors (mod $i 3) }}
+      <a class="brain-cat-row" href="{{ $term.Page.RelPermalink }}">
+        <span class="brain-cat-icon brain-cat-{{ $color }}">{{ substr $term.Page.Title 0 1 }}</span>
+        <span class="brain-cat-main">
+          <span class="brain-cat-top">
+            <span class="brain-cat-name">{{ $term.Page.Title }}</span>
+            <span class="brain-cat-count">{{ $term.Count }} 篇</span>
+          </span>
+          <span class="brain-cat-bar"><span class="brain-cat-fill brain-fill-{{ $color }}" style="width:{{ div (mul $term.Count 100) $total }}%"></span></span>
+        </span>
+      </a>
       {{- end }}
-    </ul>
-  </section>
+    </div>
 
-  <section class="sidebar-widget">
-    <h3 class="sidebar-title"><i class="fa-solid fa-tags" aria-hidden="true"></i> 标签</h3>
-    <div class="sidebar-tags">
-      {{- range .Site.Taxonomies.tags.ByCount }}
-      <a class="sidebar-tag" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}<span class="sidebar-count">{{ .Count }}</span></a>
-      {{- end }}
+    <div class="brain-explore-section">
+      <div class="brain-explore-head">
+        <h3>标签</h3>
+        <a href="{{ "/tags/" | relURL }}">全部 →</a>
+      </div>
+      <div class="brain-tag-cloud">
+        {{- range $i, $term := .Site.Taxonomies.tags.ByCount }}
+        <a class="brain-tag{{ if eq $i 0 }} brain-tag-hot{{ end }}" href="{{ $term.Page.RelPermalink }}"># {{ $term.Page.Title }}</a>
+        {{- end }}
+      </div>
+    </div>
+
+    <div class="brain-explore-section">
+      <div class="brain-explore-head">
+        <h3>归档</h3>
+        <a href="{{ "/archives/" | relURL }}">全部 →</a>
+      </div>
+      <div class="brain-timeline">
+        {{- range $posts.GroupByDate "2006 年 1 月" }}
+        <div class="brain-timeline-item">
+          <span class="brain-timeline-dot"></span>
+          <a href="{{ "/archives/" | relURL }}">{{ .Key }}</a>
+          <span class="brain-badge brain-badge-blue">{{ len .Pages }} 篇</span>
+        </div>
+        {{- end }}
+        {{- $first := index (sort $posts "Date") 0 }}
+        <div class="brain-timeline-item brain-timeline-born">
+          <span class="brain-timeline-dot brain-timeline-dot-gray"></span>
+          <span>博客诞生</span>
+          <span class="brain-timeline-date">{{ $first.Date.Format "01-02" }}</span>
+        </div>
+      </div>
     </div>
   </section>
 </aside>

@@ -1,0 +1,113 @@
+{{- /* Brain 博客自定义页眉：左侧竖向导航栏 + 顶部工具栏（瓜奇风骨架，蓝色主题）
+     保留 FixIt 的功能钩子：.search-trigger / .theme-switch / #menu-toggle-mobile / #menu-mobile */ -}}
+{{- $posts := where .Site.RegularPages "Section" "posts" -}}
+{{- $avatar := .Site.Params.author.avatar -}}
+{{- $prefixes := dict "home" "/" "posts" "/posts/" "categories" "/categories/" "archives" "/archives/" "collections" "/collections/" "tags" "/tags/" "about" "/about/" -}}
+{{- $current := .RelPermalink -}}
+
+{{- /* ---------- 桌面：左侧竖向导航栏 ---------- */ -}}
+<header class="brain-rail" id="header-desktop">
+  <a class="brain-logo" href="{{ "/" | relURL }}" title="{{ .Site.Title }}">
+    <span class="brain-logo-main">Brain</span><span class="brain-logo-accent">的博客</span>
+  </a>
+  <div class="brain-logo-sub">{{ .Site.Params.header.subtitle.name }}</div>
+
+  <nav class="brain-nav" aria-label="主导航">
+    {{- range .Site.Menus.main }}
+      {{- $url := .URL | relLangURL -}}
+      {{- $prefix := index $prefixes .Identifier | default $url -}}
+      {{- $active := cond (eq .Identifier "home") (eq $current "/") (hasPrefix $current $prefix) -}}
+      <a class="brain-nav-item{{ if $active }} active{{ end }}" href="{{ $url }}">
+        {{- with .Params.icon }}<i class="{{ . }}" aria-hidden="true"></i>{{ end }}
+        <span>{{ .Name }}</span>
+        {{- if eq .Identifier "posts" }}<span class="brain-badge brain-badge-orange">新</span>{{ end }}
+        {{- if eq .Identifier "collections" }}<span class="brain-badge brain-badge-blue">{{ len $.Site.Taxonomies.collections }}</span>{{ end }}
+      </a>
+    {{- end }}
+  </nav>
+
+  <div class="brain-rail-foot">
+    <div class="brain-author">
+      <img src="{{ $avatar }}" alt="Be" width="46" height="46" loading="lazy">
+      <div>
+        <div class="brain-author-name">Be</div>
+        <div class="brain-author-id">@koya001</div>
+      </div>
+    </div>
+    <div class="brain-rail-btns">
+      <a class="brain-btn brain-btn-dark" href="https://github.com/koya001" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="brain-btn brain-btn-light" href="{{ "/index.xml" | relURL }}">RSS</a>
+    </div>
+    <button type="button" class="theme-switch brain-theme-row" aria-label="切换深色模式" title="切换深色模式">
+      <span>深色模式</span>
+      <span class="brain-switch" aria-hidden="true"><span class="brain-switch-dot"></span></span>
+    </button>
+  </div>
+</header>
+
+{{- /* ---------- 移动：顶部栏 + 抽屉菜单 ---------- */ -}}
+<header class="brain-mobile-bar" id="header-mobile">
+  <a class="brain-logo" href="{{ "/" | relURL }}" title="{{ .Site.Title }}">
+    <span class="brain-logo-main">Brain</span><span class="brain-logo-accent">的博客</span>
+  </a>
+  <div class="brain-mobile-actions">
+    {{- if .Site.Params.search.enable }}
+    <button type="button" class="search-trigger mobile brain-icon-btn" aria-label="搜索">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    </button>
+    {{- end }}
+    <button type="button" class="theme-switch brain-icon-btn" aria-label="切换深色模式">
+      <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="menu-toggle brain-icon-btn" id="menu-toggle-mobile" aria-controls="menu-mobile" aria-expanded="false" aria-label="菜单">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+  </div>
+  <nav>
+    <ul class="menu brain-mobile-menu" id="menu-mobile">
+      {{- range .Site.Menus.main }}
+        {{- $url := .URL | relLangURL -}}
+        {{- $prefix := index $prefixes .Identifier | default $url -}}
+        {{- $active := cond (eq .Identifier "home") (eq $current "/") (hasPrefix $current $prefix) -}}
+        <li class="menu-item{{ if $active }} active{{ end }}">
+          <a class="menu-link" href="{{ $url }}">
+            {{- with .Params.icon }}<i class="{{ . }}" aria-hidden="true"></i>{{ end }} {{ .Name }}
+            {{- if eq .Identifier "posts" }}<span class="brain-badge brain-badge-orange">新</span>{{ end }}
+            {{- if eq .Identifier "collections" }}<span class="brain-badge brain-badge-blue">{{ len $.Site.Taxonomies.collections }}</span>{{ end }}
+          </a>
+        </li>
+      {{- end }}
+      <li class="menu-item">
+        <a class="menu-link brain-random" href="javascript:void(0);">
+          <i class="fa-solid fa-shuffle" aria-hidden="true"></i> 随机一篇
+        </a>
+      </li>
+      <li class="menu-item brain-mobile-author">
+        <img src="{{ $avatar }}" alt="Be" width="34" height="34" loading="lazy">
+        <span>Be <small>@koya001</small></span>
+        <a href="https://github.com/koya001" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="{{ "/index.xml" | relURL }}">RSS</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+{{- /* ---------- 桌面：顶部工具栏 ---------- */ -}}
+<div class="brain-toolbar">
+  {{- if .Site.Params.search.enable }}
+  <button type="button" class="search-trigger desktop brain-search" aria-label="搜索" title="搜索">
+    <span class="brain-search-hint">搜索文章、标签…</span>
+    <kbd>Ctrl K</kbd>
+  </button>
+  {{- end }}
+  <div class="brain-toolbar-right">
+    <button type="button" class="brain-random-btn brain-random">随机一篇</button>
+    <button type="button" class="theme-switch brain-theme-circle" aria-label="切换深色模式" title="切换深色模式">
+      <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+    </button>
+    <img class="brain-toolbar-avatar" src="{{ $avatar }}" alt="Be" width="38" height="38" loading="lazy">
+  </div>
+</div>
+
+{{- /* 随机一篇的数据源 */ -}}
+<script type="application/json" id="brain-posts-data">{{- $urls := slice -}}{{- range $posts -}}{{- $urls = $urls | append .RelPermalink -}}{{- end -}}{{- $urls | jsonify | safeJS -}}</script>
