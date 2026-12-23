@@ -972,14 +972,21 @@ aside.toc {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
-  /* 移动端单列按源码顺序：hero→最新文章→热力图→分类卡 */
+  /* 移动端单列顺序：hero→热力图→最新文章→分类卡
+     （源码顺序为 hero→文章→热力图→分类，靠 grid-row 重排） */
   .brain-hero,
   .brain-heatmap,
   .brain-home-posts,
   .brain-explore {
-    grid-column: auto;
-    grid-row: auto;
+    grid-column: 1;
   }
+  .brain-hero { grid-row: 1; }
+  .brain-heatmap { grid-row: 2; align-self: start; }
+  .brain-home-posts { grid-row: 3; }
+  .brain-explore { grid-row: 4; }
+  /* 分页页无 hero/热力图：文章→分类直接排前两行，不留空行间距 */
+  .brain-home-grid-no-hero .brain-home-posts { grid-row: 1; }
+  .brain-home-grid-no-hero .brain-explore { grid-row: 2; }
   .brain-explore { position: static; }
   .brain-heatmap { padding-inline: 4px; }
   .brain-explore-section {
