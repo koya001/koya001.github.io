@@ -1,0 +1,13 @@
+{{- /* 文章页面包屑：首页 / 文章 / 分类 / 当前标题 */ -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+<nav aria-label="breadcrumb" class="breadcrumb-container">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ "/" | relURL }}">首页</a></li>
+    <li class="breadcrumb-item"><a href="{{ "/posts/" | relURL }}">文章</a></li>
+    {{- with index (.GetTerms "categories") 0 }}
+    <li class="breadcrumb-item"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+    {{- end }}
+    <li class="breadcrumb-item active" aria-current="page">{{ .Title }}</li>
+  </ol>
+</nav>
+{{- end -}}
