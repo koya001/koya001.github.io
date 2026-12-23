@@ -27,10 +27,11 @@
     <div class="toc-content{{ if eq $toc.auto false }} always-active{{ end }}{{ with .Params.password }} encrypted-hidden{{ end }}" id="toc-content-auto"></div>
   {{- end -}}
 
-  {{- /* 合集 + 相关内容（原左侧栏，移到目录下方） */ -}}
+  {{- /* 合集 + 相关内容（原左侧栏，移到目录下方）+ 热门推荐（所有文章默认自带） */ -}}
   <div class="brain-toc-extra">
     {{- partial "single/collection-list.html" . -}}
     {{- partial "single/related-aside.html" . -}}
+    {{- partial "single/hot-aside.html" . -}}
     {{- block "custom-aside" . }}{{ end -}}
   </div>
 

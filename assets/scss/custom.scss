@@ -834,8 +834,8 @@ aside.toc {
   scrollbar-width: thin;
   box-sizing: border-box;
 }
-/* 无目录/合集/相关内容时不留空栏，文章占满 */
-.wrapper main.fi-container > aside.toc#toc-auto:not(:has(.toc-title, .collection-details, .related-details, .follow-card)) {
+/* 无目录/合集/相关/热门时不留空栏，文章占满（文章页始终有热门推荐） */
+.wrapper main.fi-container > aside.toc#toc-auto:not(:has(.toc-title, .collection-details, .related-details, .brain-hot-details, .follow-card)) {
   display: none;
 }
 /* 右栏整体滚动，目录内容不再单独限高滚动 */
@@ -853,6 +853,10 @@ aside.toc {
 }
 .brain-toc-extra:empty {
   display: none;
+}
+/* 无目录时合集/相关/热门直接贴右栏顶部，不留目录间距 */
+aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
+  margin-top: 0;
 }
 /* 合集/相关卡片与全站白卡同风格 */
 .brain-toc-extra .collection-details,
