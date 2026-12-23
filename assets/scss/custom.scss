@@ -71,14 +71,18 @@ body {
   /* 去掉主题 .page 的 padding-inline:.5rem，使内容卡与工具栏左右缘对齐 */
   padding-inline: 0;
 }
-.breadcrumb-container {
+.wrapper .breadcrumb-container {
+  display: block;
+  background: transparent;
   width: 100%;
   max-width: var(--brain-content-w);
   margin-inline: auto;
   padding: 14px 20px 0;
   box-sizing: border-box;
 }
-.breadcrumb {
+.breadcrumb-container .breadcrumb {
+  box-shadow: none;
+  overflow: visible;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -89,8 +93,9 @@ body {
   font-size: 0.88rem;
   color: var(--brain-faint);
 }
-.breadcrumb-item + .breadcrumb-item::before {
+.breadcrumb-container .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
   content: "›";
+  padding-inline: 0;
   margin-right: 6px;
   color: var(--brain-faint);
 }
@@ -1574,5 +1579,11 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   .brain-list-grid .brain-archive-row {
     margin: 0;
     min-width: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .wrapper .breadcrumb-container {
+    padding: 12px 12px 0;
   }
 }
