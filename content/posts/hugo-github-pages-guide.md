@@ -1,11 +1,17 @@
 ---
-title: "用 Hugo + GitHub Pages 搭一个免费博客"
+title: 用 Hugo + GitHub Pages 搭一个免费博客
 date: 2026-12-23T12:00:00+08:00
 draft: false
-tags: ["Hugo", "GitHub Pages", "教程"]
-collections: ["博客搭建"]
-categories: ["技术"]
-description: "把这次搭博客的过程整理成一篇小教程：Hugo 生成静态站，GitHub Pages 免费托管，Actions 自动部署。"
+tags:
+  - Hugo
+  - GitHub Pages
+  - 教程
+categories:
+  - 技术
+collections:
+  - 博客搭建
+featured_image_preview: /images/uploads/bird.jpg
+description: 把这次搭博客的过程整理成一篇小教程：Hugo 生成静态站，GitHub Pages 免费托管，Actions 自动部署。
 ---
 
 这次搭博客，用的组合是 **Hugo + GitHub Pages**。全程免费，不用买服务器，也不用维护数据库。把过程记下来，方便以后自己查，也给想搭博客的人一个参考。
