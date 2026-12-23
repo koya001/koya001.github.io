@@ -1,5 +1,5 @@
 ---
-title: "你好，Hugo"
+title: "这是我的第一篇文章"
 date: 2026-12-23T10:30:00+08:00
 draft: false
 tags: ["Hugo", "博客"]
