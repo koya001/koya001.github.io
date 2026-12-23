@@ -23,8 +23,8 @@
   --brain-radius: 14px;
   /* 整体窄屏外壳（瓜奇式居中容器）：左栏 + 内容总宽上限，
      改这一处即可调全站宽度；内容宽 = 外壳 - 左栏 */
-  --brain-shell: 1440px;
-  --brain-shell-half: 720px; /* = --brain-shell / 2，避免 CSS 除法兼容问题 */
+  --brain-shell: 1320px;
+  --brain-shell-half: 660px; /* = --brain-shell / 2，避免 CSS 除法兼容问题 */
   --brain-rail-w: 218px;
   --brain-content-w: calc(var(--brain-shell) - var(--brain-rail-w));
   --brain-shadow: 0 6px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.35));
