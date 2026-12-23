@@ -1,19 +1,75 @@
-baseURL = "/"
+baseURL = "https://koya001.github.io/"
 locale = "zh-CN"
 defaultContentLanguage = "zh-cn"
 title = "Be 的博客"
+theme = "PaperMod"
+enableRobotsTXT = true
+enableEmoji = true
 
 [pagination]
   pagerSize = 10
 
-[params]
-  author = "Be"
-  description = "记录想法、生活与正在做的事。"
-  subtitle = "慢慢写，认真生活。"
-
-[markup.goldmark.renderer]
-  unsafe = true
-
 [taxonomies]
   tag = "tags"
   category = "categories"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    noClasses = false
+
+[params]
+  env = "production"
+  author = "Be"
+  description = "记录想法、生活与正在做的事。"
+  defaultTheme = "auto"
+  disableThemeToggle = false
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  comments = false
+
+  [params.homeInfoParams]
+    Title = "你好，我是 Be 👋"
+    Content = "欢迎来到我的博客。这里记录想法、生活与正在做的事，慢慢写，认真生活。"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/koya001"
+  [[params.socialIcons]]
+    name = "rss"
+    url = "index.xml"
+
+[[menu.main]]
+  identifier = "posts"
+  name = "文章"
+  url = "/posts/"
+  weight = 10
+[[menu.main]]
+  identifier = "tags"
+  name = "标签"
+  url = "/tags/"
+  weight = 20
+[[menu.main]]
+  identifier = "archives"
+  name = "归档"
+  url = "/archives/"
+  weight = 30
+[[menu.main]]
+  identifier = "search"
+  name = "搜索"
+  url = "/search/"
+  weight = 40
+[[menu.main]]
+  identifier = "about"
+  name = "关于"
+  url = "/about/"
+  weight = 50
