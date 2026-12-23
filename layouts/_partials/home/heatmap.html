@@ -1,0 +1,48 @@
+{{- /* 发布热力图（透明无卡）：近一年 53 周 × 7 天紧凑版，适配右栏 340px。
+     数据为 posts 真实发布日期；格子 title 提示日期与篇数 */ -}}
+{{- $posts := where .Site.RegularPages "Section" "posts" -}}
+{{- $counts := dict -}}
+{{- $yearCount := 0 -}}
+{{- range $posts -}}
+  {{- $k := .Date.Format "2006-01-02" -}}
+  {{- $counts = merge $counts (dict $k (add (index $counts $k | default 0) 1)) -}}
+  {{- if eq .Date.Year now.Year -}}{{- $yearCount = add $yearCount 1 -}}{{- end -}}
+{{- end -}}
+{{- /* 起点：52 周前的周日（53 列，末列含今天） */ -}}
+{{- $start := now.AddDate 0 0 (sub -364 (int now.Weekday)) -}}
+<section class="brain-heatmap" aria-label="发布热力图">
+  <div class="brain-heatmap-head">
+    <h3><i class="fa-regular fa-calendar-check" aria-hidden="true"></i>发布热力图</h3>
+    <span>今年 <strong>{{ $yearCount }}</strong> 篇</span>
+  </div>
+  <div class="brain-heatmap-months" aria-hidden="true">
+    {{- $prevMonth := 0 -}}
+    {{- range $w := seq 0 52 -}}
+      {{- $d := $start.AddDate 0 0 (mul $w 7) -}}
+      {{- if and (ne (int $d.Month) $prevMonth) (lt $w 51) -}}
+        <span style="grid-column:{{ add $w 1 }} / span 4">{{ int $d.Month }}月</span>
+        {{- $prevMonth = int $d.Month -}}
+      {{- end -}}
+    {{- end -}}
+  </div>
+  <div class="brain-heatmap-grid">
+    {{- range $i := seq 0 370 -}}
+      {{- $d := $start.AddDate 0 0 $i -}}
+      {{- if le $d.Unix now.Unix -}}
+        {{- $n := index $counts ($d.Format "2006-01-02") | default 0 -}}
+        {{- $lv := cond (ge $n 3) 3 (cond (eq $n 2) 2 (cond (eq $n 1) 1 0)) -}}
+        <span class="brain-heat-cell brain-heat-{{ $lv }}" title="{{ $d.Format "2006-01-02" }} · {{ $n }} 篇"></span>
+      {{- else -}}
+        <span class="brain-heat-cell brain-heat-future"></span>
+      {{- end -}}
+    {{- end -}}
+  </div>
+  <div class="brain-heatmap-legend" aria-hidden="true">
+    <span>少</span>
+    <span class="brain-heat-cell brain-heat-0"></span>
+    <span class="brain-heat-cell brain-heat-1"></span>
+    <span class="brain-heat-cell brain-heat-2"></span>
+    <span class="brain-heat-cell brain-heat-3"></span>
+    <span>多</span>
+  </div>
+</section>

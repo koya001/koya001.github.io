@@ -12,8 +12,7 @@
   {{- $firstYear := (index (sort $posts "Date") 0).Date.Year -}}
 
   <div class="page home brain-home">
-    <div class="brain-home-grid">
-      <div class="brain-home-main">
+    <div class="brain-home-grid{{ if ne $pages.PageNumber 1 }} brain-home-grid-no-hero{{ end }}">
         {{- if eq $pages.PageNumber 1 }}
         {{- /* 简介区：透明无卡，作者块（原左栏栏底）整合于统计下方 */ -}}
         <section class="brain-hero">
@@ -60,7 +59,7 @@
           </div>
         </section>
         {{- end }}
-
+        <div class="brain-home-posts">
         <div class="brain-card brain-posts">
           {{- /* 标题栏在白卡内部顶部（参考图格式）：左图标+标题，
                  右桌面分类 tab / 移动端「更多 >」，下方发丝线分隔列表 */ -}}
@@ -80,9 +79,11 @@
           <p class="brain-posts-empty" hidden>这个分类下暂时没有文章。</p>
         </div>
         {{- partial "base/paginator.html" . -}}
-      </div>
-
-      {{- partial "home/sidebar.html" . -}}
+        </div>
+        {{- if eq $pages.PageNumber 1 }}
+        {{- partial "home/heatmap.html" . -}}
+        {{- end }}
+        {{- partial "home/sidebar.html" . -}}
     </div>
   </div>
 {{- end -}}

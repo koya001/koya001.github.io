@@ -202,22 +202,6 @@ footer.footer a {
   font-size: 0.78rem;
   color: var(--brain-faint);
 }
-.brain-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-  border: 1px solid transparent;
-  cursor: pointer;
-}
-.brain-btn-blue {
-  background: var(--brain-blue-strong);
-  color: #fff;
-}
 /* ---------- 顶部工具栏 ---------- */
 .brain-toolbar {
   position: sticky;
@@ -305,13 +289,27 @@ footer.footer a {
   gap: 12px;
   align-items: start;
 }
-/* 简介区去卡片化：透明背景；左右内边距加大，使左侧文字与右侧头像向中间靠拢 */
+/* 两行对齐：hero|热力图、最新文章卡|分类探索卡，两卡顶部严格齐平 */
+.brain-hero { grid-column: 1; grid-row: 1; }
+.brain-heatmap { grid-column: 2; grid-row: 1; align-self: end; }
+.brain-home-posts { grid-column: 1; grid-row: 2; min-width: 0; }
+.brain-explore {
+  grid-column: 2;
+  grid-row: 2;
+  position: sticky;
+  top: 76px;
+  min-width: 0;
+}
+.brain-home-grid-no-hero .brain-home-posts,
+.brain-home-grid-no-hero .brain-explore { grid-row: 1; }
+.brain-home .brain-posts { margin-top: 0; }
+/* 简介区去卡片化：透明背景；左右内边距 22px 与下方文章卡内容齐边（默认宽度） */
 .brain-hero {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  padding: 8px 64px 0;
+  padding: 8px 22px 0;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -580,26 +578,73 @@ footer.footer a {
 }
 
 /* ---------- 右栏 ---------- */
-.brain-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  position: sticky;
-  top: 76px;
+/* 发布热力图：透明无卡，直接坐在页面底色上 */
+.brain-heatmap {
+  padding: 4px 2px 2px;
+  background: transparent;
   min-width: 0;
 }
-.brain-about-card {
-  padding: 14px 18px;
+.brain-heatmap-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--brain-faint);
+  font-size: 0.82rem;
 }
-.brain-about-card h3,
+.brain-heatmap-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--brain-ink);
+}
+.brain-heatmap-head strong { color: var(--brain-blue); }
+.brain-heatmap-months {
+  display: grid;
+  grid-template-columns: repeat(53, 1fr);
+  gap: 2px;
+  margin-bottom: 4px;
+  color: var(--brain-faint);
+  font-size: 0.62rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.brain-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(53, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+}
+.brain-heat-cell {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 1.5px;
+}
+.brain-heat-0 { background: light-dark(#e6e9ee, #262b34); }
+.brain-heat-1 { background: light-dark(#b9d2ee, #33527a); }
+.brain-heat-2 { background: light-dark(#6f9fd8, #4f83c2); }
+.brain-heat-3 { background: light-dark(#1e56a0, #8db8e8); }
+.brain-heat-future { background: transparent; }
+.brain-heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  margin-top: 6px;
+  color: var(--brain-faint);
+  font-size: 0.68rem;
+}
+.brain-heatmap-legend .brain-heat-cell {
+  width: 9px;
+  height: 9px;
+  aspect-ratio: auto;
+}
 .brain-explore-head h3 {
   margin: 0;
   font-size: 1rem;
-}
-.brain-about-card p {
-  margin: 10px 0 14px;
-  color: var(--brain-mut);
-  line-height: 1.7;
 }
 .brain-explore-section {
   padding: 12px 16px;
@@ -791,7 +836,7 @@ aside.toc {
     gap: 18px;
   }
   .brain-hero {
-    padding: 10px 32px 2px;
+    padding: 10px 22px 2px;
   }
 }
 @media (max-width: 900px) {
@@ -927,13 +972,16 @@ aside.toc {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
-  .brain-sidebar {
-    position: static;
-    gap: 10px;
+  /* 移动端单列按源码顺序：hero→最新文章→热力图→分类卡 */
+  .brain-hero,
+  .brain-heatmap,
+  .brain-home-posts,
+  .brain-explore {
+    grid-column: auto;
+    grid-row: auto;
   }
-  .brain-about-card {
-    padding: 16px;
-  }
+  .brain-explore { position: static; }
+  .brain-heatmap { padding-inline: 4px; }
   .brain-explore-section {
     padding: 14px 16px;
   }
