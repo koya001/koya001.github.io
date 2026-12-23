@@ -15,3 +15,10 @@
 .home-profile .contribution-scroll {
   overflow-x: hidden;
 }
+
+/* 首页简介与热力图标题使用主题蓝色 */
+.home-profile .home-title,
+.home-profile .home-subtitle,
+.contribution-graph .contribution-summary {
+  color: var(--fi-single-link-color);
+}
