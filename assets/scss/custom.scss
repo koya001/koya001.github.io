@@ -1011,10 +1011,14 @@ aside.toc {
   background: transparent;
   object-fit: cover;
 }
-/* bird.jpg 为白底图、主体蓝鸟在下半部：cover 居中裁切会露出上方大面积白，
-   改为贴底对齐，主体占满缩略图高度且不裁切 */
+/* bird.jpg 为白底图、主体蓝鸟在下半部、上方有红色横幅：贴底对齐后
+   上部仍留白且横幅底边可能残留，再以底边中心为原点放大 1.5 倍，
+   白区与红线被裁出画面（容器 overflow:hidden + 圆角裁切），
+   蓝鸟主体占满缩略图高度、中间鸟头完整 */
 .brain-row-thumb img.brain-row-thumb-bird {
   object-position: 50% 100%;
+  transform: scale(1.5);
+  transform-origin: 50% 100%;
 }
 .brain-row-thumb-char {
   color: #fff;
