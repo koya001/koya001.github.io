@@ -21,10 +21,10 @@
   --brain-hover: light-dark(#f4f4f5, #262a34); /* 瓜奇菜单高亮/悬停底 */
   --brain-track: light-dark(#f4f4f5, #2a2e38);
   --brain-radius: 14px;
-  /* 整体窄屏外壳（瓜奇式居中容器）：左栏 + 内容总宽上限，
-     改这一处即可调全站宽度；内容宽 = 外壳 - 左栏 */
-  --brain-shell: 1320px;
-  --brain-shell-half: 660px; /* = --brain-shell / 2，避免 CSS 除法兼容问题 */
+  /* 全站统一窄屏外壳（与首页一致）：左栏218 + 内容792 = 1010，
+     所有页面整组居中；改这一处即可调全站宽度，内容宽 = 外壳 - 左栏 */
+  --brain-shell: 1010px;
+  --brain-shell-half: 505px; /* = --brain-shell / 2，避免 CSS 除法兼容问题 */
   --brain-rail-w: 218px;
   --brain-content-w: calc(var(--brain-shell) - var(--brain-rail-w));
   --brain-shadow: 0 6px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.35));
@@ -34,12 +34,6 @@
   --fi-header-background-color: light-dark(#f8f8f7, #1e2129);
 }
 
-/* 首页无右栏：外壳收窄为左栏218+中间内容792，整组居中；
-   其他页保持1320。:has 以首页 .brain-home 为标记 */
-body:has(.brain-home) {
-  --brain-shell: 1010px;
-  --brain-shell-half: 505px;
-}
 html,
 body {
   /* clip 不破坏 sticky 定位，同时杜绝横向溢出滚动条 */
@@ -800,6 +794,22 @@ footer.footer a {
 .page.single .content {
   line-height: 1.9;
 }
+/* 窄正文防溢出：图片/代码/表格不撑破白卡，宽表格与代码横向滚动 */
+.page.single .content img,
+.page.single .content video,
+.page.single .content iframe {
+  max-width: 100%;
+  height: auto;
+}
+.page.single .content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.page.single .content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
 .page.archive .archive-item-link,
 .page.archive .archive-item-date {
   color: inherit;
@@ -819,13 +829,17 @@ aside.toc {
    注意主题规则 .wrapper main aside:first-of-type:not(:has(~aside))
    会隐藏唯一的 aside，须用 ID 选择器压过它恢复显示。 */
 .wrapper main.fi-container:has(> .page.single) {
-  gap: 20px;
+  gap: 16px;
+}
+/* 窄屏外壳内正文卡左右内边距 36→30，给正文多留宽度（移动端规则在后覆盖） */
+.wrapper main.fi-container > .page.single {
+  padding-inline: 30px;
 }
 .wrapper main.fi-container > aside.toc#toc-auto {
   display: block;
-  flex: 0 0 240px;
-  width: 240px;
-  max-width: 240px;
+  flex: 0 0 220px;
+  width: 220px;
+  max-width: 220px;
   padding: 12px 0 0;
   margin-bottom: 0;
   top: 76px;
@@ -1436,13 +1450,13 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   grid-column: 1 / -1;
 }
 
-/* 电脑端宽屏：文章/分类/标签/合集/归档列表一行两列。
+/* 电脑端：文章/分类/标签/合集/归档列表一行两列（792内容宽内两列）。
    ≤1099px（含移动端）保持单列现状。 */
 @media (min-width: 1100px) {
   .brain-list-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 44px;
+    column-gap: 28px;
   }
   /* 行间发丝线：每行顶部一条，首行两项不加（标题栏/年份下已有分隔） */
   .brain-list-grid > .brain-row,
@@ -1465,15 +1479,15 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
     min-width: 0;
   }
   .brain-list-grid .brain-row-thumb {
-    width: 92px;
-    height: 64px;
+    width: 84px;
+    height: 60px;
   }
   .brain-list-grid .brain-row-top {
     flex-direction: column;
     gap: 2px;
   }
   .brain-list-grid .brain-row-title {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
   }
   .brain-list-grid .brain-row-date {
     font-size: 0.8rem;
