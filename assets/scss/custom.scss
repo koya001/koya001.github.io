@@ -17,8 +17,11 @@
 }
 
 /* 首页简介与热力图标题使用主题蓝色 */
-.home-profile .home-title,
 .home-profile .home-subtitle,
 .contribution-graph .contribution-summary {
   color: var(--fi-single-link-color);
+}
+
+.home-profile .home-title {
+  color: var(--fi-global-font-color);
 }
