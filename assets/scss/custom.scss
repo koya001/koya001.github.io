@@ -34,6 +34,12 @@
   --fi-header-background-color: light-dark(#f8f8f7, #1e2129);
 }
 
+/* 首页无右栏：外壳收窄为左栏218+中间内容792，整组居中；
+   其他页保持1320。:has 以首页 .brain-home 为标记 */
+body:has(.brain-home) {
+  --brain-shell: 1010px;
+  --brain-shell-half: 505px;
+}
 html,
 body {
   /* clip 不破坏 sticky 定位，同时杜绝横向溢出滚动条 */
@@ -282,26 +288,17 @@ footer.footer a {
   box-shadow: var(--brain-shadow);
 }
 
-/* ---------- 首页 ---------- */
+/* ---------- 首页（无右栏：简介→热力图白卡→最新文章，单列居中） ---------- */
 .brain-home-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }
-/* 两行对齐：hero|热力图、最新文章卡|分类探索卡，两卡顶部严格齐平 */
 .brain-hero { grid-column: 1; grid-row: 1; }
-.brain-heatmap { grid-column: 2; grid-row: 1; align-self: end; }
-.brain-home-posts { grid-column: 1; grid-row: 2; min-width: 0; }
-.brain-explore {
-  grid-column: 2;
-  grid-row: 2;
-  position: sticky;
-  top: 76px;
-  min-width: 0;
-}
-.brain-home-grid-no-hero .brain-home-posts,
-.brain-home-grid-no-hero .brain-explore { grid-row: 1; }
+.brain-heatmap { grid-column: 1; grid-row: 2; }
+.brain-home-posts { grid-column: 1; grid-row: 3; min-width: 0; }
+.brain-home-grid-no-hero .brain-home-posts { grid-row: 1; }
 .brain-home .brain-posts { margin-top: 0; }
 /* 简介区去卡片化：透明背景；左右内边距 22px 与下方文章卡内容齐边（默认宽度） */
 .brain-hero {
@@ -577,11 +574,14 @@ footer.footer a {
   white-space: nowrap;
 }
 
-/* ---------- 右栏 ---------- */
-/* 发布热力图：透明无卡，直接坐在页面底色上 */
+/* ---------- 热力图（最新文章上方，白卡与文章卡同宽同风格） ---------- */
 .brain-heatmap {
-  padding: 4px 2px 2px;
-  background: transparent;
+  padding: 14px 22px;
+  background: var(--brain-card);
+  border: 1px solid var(--brain-line);
+  border-radius: var(--brain-radius);
+  box-shadow: var(--brain-shadow);
+  box-sizing: border-box;
   min-width: 0;
 }
 .brain-heatmap-head {
@@ -891,9 +891,6 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   box-shadow: none;
 }
 @media (max-width: 1100px) {
-  .brain-home-grid {
-    grid-template-columns: minmax(0, 1fr) 300px;
-  }
   .brain-post {
     grid-template-columns: 150px minmax(0, 1fr);
     gap: 18px;
@@ -1035,32 +1032,19 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
-  /* 移动端单列顺序：hero→热力图→最新文章→分类卡
-     （源码顺序为 hero→文章→热力图→分类，靠 grid-row 重排） */
+  /* 移动端单列顺序：hero→热力图→最新文章（与源码顺序一致） */
   .brain-hero,
   .brain-heatmap,
-  .brain-home-posts,
-  .brain-explore {
+  .brain-home-posts {
     grid-column: 1;
   }
   .brain-hero { grid-row: 1; }
-  .brain-heatmap { grid-row: 2; align-self: start; }
+  .brain-heatmap { grid-row: 2; }
   .brain-home-posts { grid-row: 3; }
-  .brain-explore { grid-row: 4; }
-  /* 分页页无 hero/热力图：文章→分类直接排前两行，不留空行间距 */
+  /* 分页页无 hero/热力图：文章直接排第一行，不留空行间距 */
   .brain-home-grid-no-hero .brain-home-posts { grid-row: 1; }
-  .brain-home-grid-no-hero .brain-explore { grid-row: 2; }
-  .brain-explore { position: static; }
-  /* 移动端热力图加卡片背景，与最新文章卡/分类卡同风格（桌面端保持透明） */
+  /* 移动端热力图白卡内边距与文章卡一致 */
   .brain-heatmap {
-    padding: 14px 16px;
-    background: var(--brain-card);
-    border: 1px solid var(--brain-line);
-    border-radius: var(--brain-radius);
-    box-shadow: var(--brain-shadow);
-    box-sizing: border-box;
-  }
-  .brain-explore-section {
     padding: 14px 16px;
   }
   /* 移动端卡片左右 padding 16px，标题栏负 margin/内边距同步；
