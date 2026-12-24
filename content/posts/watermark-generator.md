@@ -17,6 +17,8 @@ description: 一个在浏览器里给工程照片加水印的小工具：填好�
 
 <!--more-->
 
+<p style="text-align:center;margin:1.2em 0;"><a href="/tools/watermark/" target="_blank" rel="noopener" style="display:inline-block;padding:0.6em 1.6em;border-radius:8px;background:#2376b7;color:#fff;font-weight:600;text-decoration:none;">全屏打开生成器</a></p>
+
 ## 为什么做这个
 
 工程现场的照片经常要留档，照片上得带拍摄时间、天气、地点、经度和纬度。手机上的水印相机能拍，但补拍、重拍或者照片已经拍好了再想加水印，就没那么方便了。所以干脆做一个网页工具：上传照片，填好信息，一键生成带水印的照片。
@@ -43,10 +45,6 @@ description: 一个在浏览器里给工程照片加水印的小工具：填好�
 提醒一句：照片如果经过微信转发，自带的拍摄时间和定位信息经常会被清掉，原图直传的最好。
 
 ## 直接使用
-
-手机上建议点下面的链接全屏打开，用起来更顺手：
-
-<p style="text-align:center;margin:1.2em 0;"><a href="/tools/watermark/" target="_blank" rel="noopener" style="display:inline-block;padding:0.6em 1.6em;border-radius:8px;background:#2376b7;color:#fff;font-weight:600;text-decoration:none;">全屏打开生成器</a></p>
 
 <iframe src="/tools/watermark/" title="工程记录水印照片生成器" loading="lazy" style="width:100%;height:1500px;border:1px solid #e5e5e0;border-radius:12px;background:#fff;"></iframe>
 
