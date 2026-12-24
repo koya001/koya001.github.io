@@ -24,7 +24,7 @@
   /* 全站统一窄屏外壳（与首页一致）：左栏218 + 内容792 = 1010，
      所有页面整组居中；改这一处即可调全站宽度，内容宽 = 外壳 - 左栏 */
   --brain-shell: 1010px;
-  --brain-shell-half: 505px; /* = --brain-shell / 2，避免 CSS 除法兼容问题 */
+  --brain-shell-half: 614px; /* 左栏218 + 内容792/2：内容主体居中屏幕，左栏在其左侧 */
   --brain-rail-w: 218px;
   --brain-content-w: calc(var(--brain-shell) - var(--brain-rail-w));
   --brain-shadow: 0 6px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.35));
@@ -53,7 +53,8 @@ body {
      视口 ≤ 外壳宽时自然满宽。 */
   box-sizing: border-box;
   max-width: var(--brain-shell);
-  margin-inline: auto;
+  margin-left: max(0px, calc(50% - var(--brain-shell-half)));
+  margin-right: auto;
   padding-left: var(--brain-rail-w);
 }
 /* 选择器权重须压过主题 .wrapper main.fi-container（padding-inline/justify） */
@@ -907,10 +908,10 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
    视口变窄时 wrapper 宽度自适应收缩（margin-left 随之减小至 0 贴边），不溢出。 */
 @media (min-width: 901px) {
   body:has(.brain-hot-details) {
-    --brain-content-w: min(1102px, calc(50vw + 287px)); /* 1320-左栏218，且不超视口右缘 */
+    --brain-content-w: min(1102px, calc(50vw + 396px)); /* 正文主体居中，右栏在其右侧且不超视口 */
   }
   body:has(.brain-hot-details) .wrapper {
-    max-width: min(1320px, calc(50vw + 505px)); /* 左缘对齐1010外壳，右缘不超视口 */
+    max-width: min(1320px, calc(50vw + 614px)); /* 正文居中，右缘不超视口 */
     margin-left: max(0px, calc(50% - var(--brain-shell-half)));
     margin-right: auto;
   }
