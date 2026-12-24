@@ -1554,7 +1554,8 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   display: none;
 }
 @media (min-width: 1400px) {
-  .brain-home-rail {
+  /* 带 main 前缀压过主题隐藏唯一 aside 的规则 */
+  .wrapper main.fi-container aside.brain-home-rail {
     position: fixed;
     top: 76px;
     left: calc(50% + 416px); /* 内容区右缘(50%+396)外留 20px */
