@@ -7,6 +7,8 @@
 <link rel="icon" href="data:,">
 <title>工程记录水印照片生成器</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+
 <style>
 /* 水印专用字体：思源黑体（Noto Sans SC，OFL 开源许可）子集，嵌在程序里，
    正文 Medium 500、标题 SemiBold 600，任何设备生成都一致，
@@ -86,7 +88,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
 .keybtns{display:flex;gap:8px;flex-wrap:wrap}
 .btn-save{border:none;background:var(--blue);color:#fff;border-radius:9px;padding:0 18px;font-weight:700;min-height:44px}
 .btn-save:active{background:var(--blue-d)}
-.status.err{color:var(--bad)} .status.ok{color:var(--ok)}
+.status.err{color:var(--bad)} .status.ok{color:var(--ok)} .status.warn{color:var(--warn)}
 
 /* 上传 */
 .drop{border:2px dashed var(--line);border-radius:12px;padding:16px 14px;text-align:center;color:var(--sub);
@@ -317,17 +319,19 @@ body.batch #radiusField{display:block;margin-top:14px}
       <h2><span class="step">3</span>逐张检查</h2>
       <div class="grid2 stack-sm">
         <div class="field">
-          <label class="f" for="inferStart">推算起始时间（无拍摄时间的照片用）</label>
+          <label class="f" for="inferStart">推算起始时间</label>
           <input type="datetime-local" id="inferStart">
         </div>
         <div class="field">
-          <label class="f" for="inferGap">每张间隔（分钟）</label>
-          <input type="number" id="inferGap" min="0" step="1" inputmode="numeric" value="3">
+          <label class="f" for="inferEnd">推算结束时间</label>
+          <input type="datetime-local" id="inferEnd">
         </div>
       </div>
-      <div class="hint">只对没读到拍摄时间的照片，按列表顺序从起始时间起依次推算；有照片自带时间的不受影响。起始时间默认取本组最早的照片自带时间。</div>
+      <div class="hint">在这个时间范围内为没读到拍摄时间的照片随机分布时间，间隔有长有短，不再是固定间隔；有照片自带时间的不受影响，手动改过的时间也不会被覆盖。起始时间默认取本组最早的照片自带时间，结束时间默认按无时间照片张数推后，可自己改。</div>
+      <div class="status" id="inferRangeStatus" role="status"></div>
       <div class="btools">
         <button class="btn" id="sortBtn" type="button">按拍摄时间排序</button>
+        <button class="btn" id="retimeBtn" type="button">重新生成时间分布</button>
         <button class="btn" id="reoffsetBtn" type="button">重新生成偏移</button>
         <button class="btn" id="clearBtn" type="button">清空列表</button>
       </div>
@@ -1230,13 +1234,16 @@ var bEls={modeSingle:$("modeSingle"),modeBatch:$("modeBatch"),
   lngLabel:$("lngLabel"),latLabel:$("latLabel"),coordHint:$("coordHint"),
   radius:$("radius"),radiusVal:$("radiusVal"),
   bDrop:$("bDrop"),bFile:$("bFile"),bUpStatus:$("bUpStatus"),
-  inferStart:$("inferStart"),inferGap:$("inferGap"),
-  sortBtn:$("sortBtn"),reoffsetBtn:$("reoffsetBtn"),clearBtn:$("clearBtn"),
+  inferStart:$("inferStart"),inferEnd:$("inferEnd"),
+  inferRangeStatus:$("inferRangeStatus"),
+  sortBtn:$("sortBtn"),retimeBtn:$("retimeBtn"),
+  reoffsetBtn:$("reoffsetBtn"),clearBtn:$("clearBtn"),
   bSummary:$("bSummary"),bEmpty:$("bEmpty"),bList:$("bList"),
   bWmSize:$("bWmSize"),bWmSizeVal:$("bWmSizeVal"),bGenBtn:$("bGenBtn"),
   bProgress:$("bProgress"),bProgressBar:$("bProgressBar"),bGenStatus:$("bGenStatus")};
-var batchItems=[], batchSeq=0, offsetSalt=0;
-var inferStartManual=false, batchGenerating=false, batchAdding=false;
+var batchItems=[], batchSeq=0, offsetSalt=0, timeSalt=0;
+var inferStartManual=false, inferEndManual=false;
+var batchGenerating=false, batchAdding=false;
 
 /* ---------- 单张 / 批量切换（共同信息卡两边共用） ---------- */
 function setMode(batch){
@@ -1253,6 +1260,11 @@ function setMode(batch){
     bEls.latLabel.textContent="基准点纬度（6 位小数）";
     bEls.coordHint.textContent="基准点是整组照片的中心位置，在高德地图上搜索、点选或拖标记选好；没读到定位的照片会在它附近生成坐标，改基准点后这些坐标随之更新。";
     if(!bEls.inferStart.value)bEls.inferStart.value=toLocalInput(new Date());
+    if(!bEls.inferEnd.value){
+      var st=new Date(bEls.inferStart.value);
+      if(!isNaN(st.getTime()))
+        bEls.inferEnd.value=toLocalInput(new Date(st.getTime()+30*60000));
+    }
   }else{
     bEls.card1Title.textContent="先填写信息";
     bEls.placeLabel.textContent="地点";
@@ -1440,23 +1452,117 @@ bEls.radius.addEventListener("input",function(){
   bEls.radiusVal.textContent=bEls.radius.value;
   recomputeOffsets();
 });
+/* ---------- 推算时间：在 [起始, 结束] 范围内动态随机分布 ----------
+   只对没读到拍摄时间的照片（timeSrc="infer"）；照片自带和手动
+   改过的不动。每张用文件名+文件大小做种子伪随机，同一组照片
+   重复生成分布不变；点「重新生成时间分布」换种子换一组。
+   随机点排序后按列表顺序升序分配，间隔自然有长有短、不等距；
+   范围分钟数够时抽互不相同的分钟点（避开起始、结束两端），
+   范围不够时允许同分钟、靠秒数区分。 */
+function inferItems(){
+  return batchItems.filter(function(it){return!it.error&&it.timeSrc==="infer"});
+}
+function defaultInferEndMs(startMs,n){
+  return startMs+Math.max(30,n*5)*60000;
+}
+function setInferRangeHint(msg){
+  setStatus(bEls.inferRangeStatus,msg||"",msg?"warn":"");
+}
+function toLocalInputSec(d){return toLocalInput(d)+":"+pad(d.getSeconds())}
+/* 纯分布函数：items 为无时间照片（列表顺序），返回与之一一对应、
+   升序的时间戳数组，全部落在 (startMs, endMs) 内（范围太窄、
+   分钟点不够分时才可能贴到端点） */
+function distributeInferTimes(items,startMs,endMs,salt){
+  var n=items.length;
+  if(!n)return[];
+  var us=items.map(function(item){
+    var rand=mulberry32(seedFromString(item.name+"|"+item.size+"|time|"+salt));
+    return rand();
+  }).sort(function(a,b){return a-b});
+  var totalMin=Math.floor((endMs-startMs)/60000);
+  var i,slots;
+  function enforceIncreasing(vals,lo,hi){
+    for(i=1;i<vals.length;i++)
+      if(vals[i]<=vals[i-1])vals[i]=vals[i-1]+1;
+    if(vals[vals.length-1]>hi){
+      vals[vals.length-1]=hi;
+      for(i=vals.length-2;i>=0;i--)
+        if(vals[i]>=vals[i+1])vals[i]=vals[i+1]-1;
+    }
+    if(vals[0]<lo)vals[0]=lo; /* 极端窄范围兜底，不越界 */
+    return vals;
+  }
+  if(totalMin>=2&&n<=totalMin-1){
+    /* 分钟点够分：抽互不相同的内部分钟点，第一张不贴起始、
+       最后一张不贴结束 */
+    slots=us.map(function(u){return 1+Math.floor(u*(totalMin-1))});
+    slots=enforceIncreasing(slots,1,totalMin-1);
+    return slots.map(function(m){return startMs+m*60000});
+  }
+  if(totalMin>=1&&n<=totalMin+1){
+    /* 分钟点刚够分：互不相同，但可能用到端点分钟 */
+    slots=us.map(function(u){
+      return Math.min(totalMin,Math.floor(u*(totalMin+1)));
+    });
+    slots=enforceIncreasing(slots,0,totalMin);
+    return slots.map(function(m){return startMs+m*60000});
+  }
+  /* 范围太窄：允许同一分钟，秒数互不相同（秒数也不够时才重合） */
+  var totalSec=Math.floor((endMs-startMs)/1000);
+  var secs=us.map(function(u){return Math.floor(u*totalSec)});
+  if(totalSec>=2){
+    secs=secs.map(function(s){return Math.max(1,Math.min(totalSec-1,s))});
+    if(n<=totalSec-1)secs=enforceIncreasing(secs,1,totalSec-1);
+    else secs.sort(function(a,b){return a-b});
+  }
+  return secs.map(function(s){return startMs+s*1000});
+}
 function recomputeInfer(){
   if(!bEls.inferStart.value)bEls.inferStart.value=toLocalInput(new Date());
-  var base=new Date(bEls.inferStart.value);
-  if(isNaN(base.getTime()))return;
-  var gap=parseFloat(bEls.inferGap.value);
-  if(isNaN(gap)||gap<0)gap=3;
-  var idx=0;
-  batchItems.forEach(function(item){
-    if(item.error||item.timeSrc!=="infer")return;
-    item.timeVal=toLocalInput(new Date(base.getTime()+idx*gap*60000));
-    idx++;refreshItem(item);
+  var start=new Date(bEls.inferStart.value);
+  if(isNaN(start.getTime()))return;
+  var items=inferItems();
+  if(!bEls.inferEnd.value){
+    bEls.inferEnd.value=toLocalInput(
+      new Date(defaultInferEndMs(start.getTime(),items.length)));
+    inferEndManual=false;
+  }
+  var end=new Date(bEls.inferEnd.value);
+  if(isNaN(end.getTime())||end.getTime()<=start.getTime()){
+    end=new Date(start.getTime()+30*60000);
+    bEls.inferEnd.value=toLocalInput(end);
+    inferEndManual=false;
+    setInferRangeHint("结束时间要晚于起始时间，已自动修正为起始时间后 30 分钟；"+
+      "需要更长的时间范围，可再改结束时间。");
+  }else setInferRangeHint("");
+  var times=distributeInferTimes(items,start.getTime(),end.getTime(),timeSalt);
+  items.forEach(function(item,i){
+    var d=new Date(times[i]);
+    item.timeVal=d.getSeconds()?toLocalInputSec(d):toLocalInput(d);
+    refreshItem(item);
   });
   updateSummary();
 }
-bEls.inferStart.addEventListener("input",function(){inferStartManual=true;recomputeInfer()});
-bEls.inferStart.addEventListener("change",function(){inferStartManual=true;recomputeInfer()});
-bEls.inferGap.addEventListener("input",recomputeInfer);
+/* 改起始/结束：范围合法就立即重新分布；不合法先提示、等改完
+   （change）再自动修正，不在编辑中途抢改输入框 */
+function onInferRangeInput(isEnd){
+  if(isEnd)inferEndManual=true;else inferStartManual=true;
+  var s=new Date(bEls.inferStart.value),e=new Date(bEls.inferEnd.value);
+  if(isNaN(s.getTime())||isNaN(e.getTime()))return;
+  if(e.getTime()<=s.getTime()){
+    setInferRangeHint("结束时间要晚于起始时间，改完后会自动修正为起始时间后 30 分钟。");
+    return;
+  }
+  recomputeInfer();
+}
+bEls.inferStart.addEventListener("input",function(){onInferRangeInput(false)});
+bEls.inferStart.addEventListener("change",function(){
+  inferStartManual=true;recomputeInfer();
+});
+bEls.inferEnd.addEventListener("input",function(){onInferRangeInput(true)});
+bEls.inferEnd.addEventListener("change",function(){
+  inferEndManual=true;recomputeInfer();
+});
 
 /* ---------- JPEG EXIF 解析（页面内实现，不依赖境外库） ----------
    读 APP1/TIFF：拍摄时间 DateTimeOriginal（无则 DateTime）、
@@ -1680,6 +1786,12 @@ async function addFiles(fileList){
     });
     bEls.inferStart.value=earliest||toLocalInput(new Date());
   }
+  if(!inferEndManual){
+    var startDate=new Date(bEls.inferStart.value);
+    if(!isNaN(startDate.getTime()))
+      bEls.inferEnd.value=toLocalInput(new Date(
+        defaultInferEndMs(startDate.getTime(),inferItems().length)));
+  }
   recomputeInfer();
   renderList();
   var msg="已添加 "+added+" 张："+withTime+" 张读到照片自带时间，"+withGps+
@@ -1717,6 +1829,14 @@ bEls.sortBtn.addEventListener("click",function(){
   });
   renderList();
   toast("已按拍摄时间排序");
+});
+bEls.retimeBtn.addEventListener("click",function(){
+  if(!inferItems().length){
+    toast("没有「推算」的时间，不需要重新生成分布");return;
+  }
+  timeSalt++;
+  recomputeInfer();
+  toast("已换一组时间分布（照片自带和手动改过的不变）");
 });
 bEls.reoffsetBtn.addEventListener("click",function(){
   var n=batchItems.filter(function(it){return!it.error&&it.coordSrc==="offset"}).length;
@@ -1871,7 +1991,8 @@ async function batchGenerate(){
   });
   batchGenerating=true;
   bEls.bGenBtn.disabled=true;bEls.bGenBtn.textContent="生成中…";
-  bEls.sortBtn.disabled=true;bEls.reoffsetBtn.disabled=true;bEls.clearBtn.disabled=true;
+  bEls.sortBtn.disabled=true;bEls.retimeBtn.disabled=true;
+  bEls.reoffsetBtn.disabled=true;bEls.clearBtn.disabled=true;
   bEls.bProgress.classList.add("show");
   bEls.bProgressBar.style.width="0%";
   var entries=[],failedNames=[];
@@ -1908,7 +2029,8 @@ async function batchGenerate(){
   }finally{
     batchGenerating=false;
     bEls.bGenBtn.disabled=false;bEls.bGenBtn.textContent="批量生成并下载 ZIP";
-    bEls.sortBtn.disabled=false;bEls.reoffsetBtn.disabled=false;bEls.clearBtn.disabled=false;
+    bEls.sortBtn.disabled=false;bEls.retimeBtn.disabled=false;
+    bEls.reoffsetBtn.disabled=false;bEls.clearBtn.disabled=false;
     setTimeout(function(){bEls.bProgress.classList.remove("show")},1600);
   }
 }
@@ -1916,6 +2038,8 @@ bEls.bGenBtn.addEventListener("click",batchGenerate);
 
 /* 批量模式初始状态 */
 bEls.inferStart.value=toLocalInput(new Date());
+bEls.inferEnd.value=toLocalInput(
+  new Date(new Date(bEls.inferStart.value).getTime()+30*60000));
 bEls.bWmSizeVal.textContent=parseFloat(bEls.bWmSize.value);
 renderList();
 els.wmSizeVal.textContent=parseFloat(els.wmSize.value);
