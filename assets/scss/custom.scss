@@ -453,6 +453,10 @@ footer.footer a {
 .brain-post[hidden] {
   display: none;
 }
+/* 无封面图时正文占满整行，不留封面列空位 */
+.brain-post:not(:has(> .brain-post-cover)) {
+  grid-template-columns: minmax(0, 1fr);
+}
 .brain-post + .brain-post {
   border-top: 0;
   background-image: repeating-linear-gradient(135deg, var(--brain-line) 0 4px, transparent 4px 8px);
@@ -903,10 +907,10 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
    视口变窄时 wrapper 宽度自适应收缩（margin-left 随之减小至 0 贴边），不溢出。 */
 @media (min-width: 901px) {
   body:has(.brain-hot-details) {
-    --brain-content-w: 1102px; /* 1320 - 左栏218，工具栏/页脚/main 随之变宽右对齐 */
+    --brain-content-w: min(1102px, calc(50vw + 287px)); /* 1320-左栏218，且不超视口右缘 */
   }
   body:has(.brain-hot-details) .wrapper {
-    max-width: 1320px;
+    max-width: min(1320px, calc(50vw + 505px)); /* 左缘对齐1010外壳，右缘不超视口 */
     margin-left: max(0px, calc(50% - var(--brain-shell-half)));
     margin-right: auto;
   }
