@@ -83,5 +83,31 @@
         {{- partial "base/paginator.html" . -}}
         </div>
     </div>
+    {{- /* 首页右侧栏：快讯（最新动态）+ 热门文章，宽屏显示 */ -}}
+    <aside class="brain-home-rail">
+      <div class="brain-card brain-rail-card">
+        <div class="brain-rail-head"><i class="fa-solid fa-bolt" aria-hidden="true"></i>快讯</div>
+        <ul class="brain-flash-list">
+          {{- range first 5 (sort $posts "Date" "desc") }}
+          <li>
+            <span class="brain-flash-date">{{ .Date.Format "01-02" }}</span>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      <div class="brain-card brain-rail-card">
+        <div class="brain-rail-head"><i class="fa-solid fa-fire" aria-hidden="true"></i>热门文章</div>
+        <ol class="brain-hot-list">
+          {{- $hot := sort (sort $posts "Date" "desc") "WordCount" "desc" }}
+          {{- range $i, $p := first 5 $hot }}
+          <li>
+            <span class="brain-hot-rank{{ if lt $i 3 }} brain-hot-rank-top{{ end }}">{{ add $i 1 }}</span>
+            <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+          </li>
+          {{- end }}
+        </ol>
+      </div>
+    </aside>
   </div>
 {{- end -}}

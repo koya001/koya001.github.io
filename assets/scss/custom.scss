@@ -1548,3 +1548,84 @@ aside.toc#toc-auto:not(:has(.toc-title)) .brain-toc-extra {
   }
 }
 
+
+/* ---------- 首页右侧栏：快讯 + 热门文章（宽屏才有空间） ---------- */
+.brain-home-rail {
+  display: none;
+}
+@media (min-width: 1400px) {
+  .brain-home-rail {
+    position: fixed;
+    top: 76px;
+    left: calc(50% + 416px); /* 内容区右缘(50%+396)外留 20px */
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 40;
+  }
+}
+.brain-rail-card {
+  padding: 14px 16px;
+}
+.brain-rail-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brain-ink);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--brain-line);
+}
+.brain-rail-head i {
+  color: var(--brain-blue);
+}
+.brain-flash-list,
+.brain-hot-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.brain-flash-list li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.brain-flash-date {
+  flex: none;
+  color: var(--brain-faint);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.brain-flash-list a,
+.brain-hot-list a {
+  color: var(--brain-ink);
+  text-decoration: none;
+  line-height: 1.45;
+}
+.brain-flash-list a:hover,
+.brain-hot-list a:hover {
+  color: var(--brain-blue);
+}
+.brain-hot-list li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.brain-hot-rank {
+  flex: none;
+  width: 18px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--brain-faint);
+  font-variant-numeric: tabular-nums;
+}
+.brain-hot-rank-top {
+  color: var(--brain-blue);
+}
